@@ -4,38 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>カーリング判定早見</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap">
+<title>カーリングのルール「こんな時は？」</title>
 <style>
-/* Layout: 状況（試合の流れ順）とテーマ（本文）の2入口。上にシート図、状況側は選択→判定→テーマの節へ */
+/* 場面を1つのリストから選ぶ→質問が1つずつ→判定（図つき） */
 :root{
   --bg:#f3f7fa; --surface:#ffffff; --ink:#14212b; --muted:#5a6b78; --rule:#d5e0e8;
   --ice:#eaf3f8; --ice-edge:#b9cfdc; --ring-blue:#2c62b8; --ring-red:#c8323b; --hog:#c8323b; --line:#3c4f5c;
   --accent:#2c62b8; --accent-ink:#ffffff;
   --remove:#c8323b; --remove-bg:#fbe9ea; --keep:#1d7a4f; --keep-bg:#e5f4ec;
   --choose:#a8640a; --choose-bg:#fbf0dc; --info:#2c62b8; --info-bg:#e6eefa;
-  --f-display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
-  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-display:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --f-body:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;  /* 端末がダークモードでもライトで表示する */
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f171d; --surface:#16222b; --ink:#e5edf2; --muted:#93a5b2; --rule:#2a3a46;
-  --ice:#1b2b36; --ice-edge:#35505f; --ring-blue:#5b8ee0; --ring-red:#e2575f; --hog:#e2575f; --line:#a9bcc8;
-  --accent:#6e9ee8; --accent-ink:#0f171d;
-  --remove:#f07a80; --remove-bg:#3a1e22; --keep:#5cc893; --keep-bg:#163126;
-  --choose:#e5a64a; --choose-bg:#352813; --info:#7fa9ec; --info-bg:#1a2a42; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f171d; --surface:#16222b; --ink:#e5edf2; --muted:#93a5b2; --rule:#2a3a46;
-  --ice:#1b2b36; --ice-edge:#35505f; --ring-blue:#5b8ee0; --ring-red:#e2575f; --hog:#e2575f; --line:#a9bcc8;
-  --accent:#6e9ee8; --accent-ink:#0f171d;
-  --remove:#f07a80; --remove-bg:#3a1e22; --keep:#5cc893; --keep-bg:#163126;
-  --choose:#e5a64a; --choose-bg:#352813; --info:#7fa9ec; --info-bg:#1a2a42; color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75}
 .wrap{max-width:980px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
 header{display:grid;gap:6px}
 .eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted)}
-h1{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,5vw,36px);line-height:1.25;margin:0;text-wrap:balance}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,5vw,36px);line-height:1.25;margin:0;text-wrap:balance}
 .lead{margin:0;color:var(--muted);max-width:44em}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
 .tab{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
@@ -55,7 +42,7 @@ h2{font-family:var(--f-display);font-size:20px;margin:0;font-weight:700}
 .opt:hover{border-color:var(--accent)}
 .opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--info-bg)}
 .answer{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:18px;display:grid;gap:12px;min-width:0}
-.verdict{display:inline-flex;align-self:start;justify-self:start;font-family:var(--f-display);font-weight:900;font-size:20px;padding:4px 14px;border-radius:6px}
+.verdict{display:inline-flex;align-self:start;justify-self:start;font-family:var(--f-display);font-weight:700;font-size:20px;padding:4px 14px;border-radius:6px}
 .k-remove .verdict{color:var(--remove);background:var(--remove-bg)}
 .k-keep .verdict{color:var(--keep);background:var(--keep-bg)}
 .k-choose .verdict{color:var(--choose);background:var(--choose-bg)}
@@ -85,7 +72,7 @@ h2{font-family:var(--f-display);font-size:20px;margin:0;font-weight:700}
 .theme{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start}
 @media (max-width:760px){.theme{grid-template-columns:minmax(0,1fr)}}
 .article{max-width:44em;display:grid;gap:12px;min-width:0}
-.article h2{font-size:24px;font-weight:900}
+.article h2{font-size:24px;font-weight:700}
 .article h3{font-family:var(--f-display);font-size:17px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
 .article p{margin:0}
 .article ul,.article ol{margin:0;padding-left:1.4em;display:grid;gap:4px}
@@ -105,370 +92,1273 @@ h2{font-family:var(--f-display);font-size:20px;margin:0;font-weight:700}
 .jump{font:inherit;font-size:14px;text-align:left;border:0;border-left:3px solid var(--rule);background:transparent;color:var(--ink);padding:4px 10px;cursor:pointer;line-height:1.5}
 .jump:hover{border-left-color:var(--accent);color:var(--accent)}
 .jump small{display:block;color:var(--muted);font-size:12px}
-footer{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;display:grid;gap:6px}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;display:grid;gap:14px}
+footer .f-g{display:grid;gap:4px}
+footer .f-note{line-height:1.7}
 footer a{color:var(--accent)}
+.lead a{color:var(--accent)}
 @media (prefers-reduced-motion:no-preference){.zone{transition:opacity .25s}}
 </style>
 <style>
-.phase-desc{margin:0;color:var(--muted);font-size:14px}
-.sitlist{display:grid;gap:6px}
-.refs{border-top:1px dashed var(--rule);padding-top:10px;display:grid;gap:4px}
-.refs .q-label{font-size:13px;color:var(--muted)}
-.article h3.hl{animation:hl 1.6s ease-out}
+[hidden]{display:none!important}
+.wrap{max-width:820px}  /* 説明文がPCの幅で1行に収まる幅 */
+.wrap.wide{max-width:980px}
+.lead{font-size:14px;max-width:none;word-break:auto-phrase}
+.seg{display:inline-block}
+.step{display:grid;gap:10px}
+.step-h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;font-family:var(--f-mono)}
+.step.done .num{background:var(--muted)}
+.ph{display:grid;gap:6px;margin-top:6px}
+.ph{gap:6px;margin-top:0;border-top:1px solid var(--rule)}
+.ph:first-of-type{border-top:0}
+.ph-h{font:inherit;color:var(--ink);background:none;border:0;width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 2px;font-weight:700;font-size:15px}
+.ph-h:hover{color:var(--accent)}
+.ph-h:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ph-h .t{flex:1}
+.ph-h small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.ph-h .cnt{font-weight:400;font-size:12px;color:var(--muted);white-space:nowrap}
+.ph-h .chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}
+.ph-h[aria-expanded="true"] .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.ph-b{display:grid;gap:6px;padding:0 0 12px}
+.grp{font-size:12px;color:var(--muted);margin:4px 0 0 2px}
+.chosen{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent);border-radius:8px;padding:9px 12px}
+.chosen small{display:block;font-size:12px;color:var(--muted)}
+#s-sit.done .chosen,#s-sit.done .step-h{cursor:pointer}
+#s-sit.done .chosen:hover{background:var(--info-bg)}
+.redo{font:inherit;font-size:13px;flex:none;background:none;border:0;color:var(--accent);cursor:pointer;padding:4px;text-decoration:underline}
+.redo:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.answer .sheet-box{border-radius:8px;background:var(--bg)}
+.result-h{font-size:12px;color:var(--muted);font-weight:700}
+.home{color:inherit;text-decoration:none}
+.home:hover{opacity:.8}
+.home:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 @keyframes hl{0%{background:var(--info-bg)}100%{background:transparent}}
-@media (prefers-reduced-motion:reduce){.article h3.hl{animation:none}}
-.article h3{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
-.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.steps .tab{position:relative}
-.arrow{color:var(--muted);font-size:12px}
 </style>
 
-<div class="wrap">
+<div class="wrap" id="wrap">
   <header>
-    <div class="eyebrow">JCA競技規則 2026年9月版にもとづく非公式の解説（試作）</div>
-    <h1>カーリング判定早見</h1>
-    <p class="lead">「状況から引く」は試合の流れに沿って、起きたことから処置を調べる入口です。1つの状況が複数のテーマにまたがるときは、関係するテーマの節へ移れます。「テーマから読む」は、規則を話題ごとに通して読む入口です。</p>
+    <h1><a href="#" class="home" id="home">カーリングのルール「こんな時は？」</a></h1>
+    <p class="lead">カーリングの試合中「こんな時はどうするの？」というルールを<a href="https://www.curling.or.jp/committee/competition" target="_blank" rel="noopener">JCA競技規則</a>をもとに解説します。</p>
   </header>
 
-  <div class="modes" id="modes">
-    <button class="mode" id="mode-sit" data-mode="sit" aria-pressed="true">状況から引く</button>
-    <button class="mode" id="mode-theme" data-mode="theme" aria-pressed="false">テーマから読む</button>
-  </div>
-
-  <nav class="tabs steps" role="tablist" id="tabs"></nav>
-
-  <section class="sheet-box" aria-label="シート図">
-    <div class="sheet-cap">左が投げる側、右がプレーする側（1フィート＝約0.305m。ホッグライン〜ティーラインは21フィート）</div>
-    <svg id="sheet" viewBox="0 0 992 150" role="img" aria-label="カーリングシートの図"></svg>
-  </section>
-
-  <div class="main" id="sitview">
-    <section class="panel" id="panel" aria-live="polite"></section>
-    <section class="answer" id="answer" aria-live="polite"></section>
-  </div>
-
-  <div class="theme" id="themeview" hidden>
-    <article class="article" id="article"></article>
-    <aside class="aside" id="aside"></aside>
+  <div id="find" class="panel">
+    <section class="step" id="s-sit"></section>
+    <div id="qarea" class="panel"></div>
+    <section class="answer" id="result" hidden aria-live="polite"></section>
   </div>
 
   <footer>
-    <div>これは個人が作った非公式の解説です。正本はJCA競技規則で、解釈に争いがあるときは World Curling の英語版が優先されます。条番号は2026年9月版のものです。</div>
-    <div>根拠ラベル：<span class="lbl">公式</span> 条文で確認　<span class="lbl t">通念</span> 指導上の通説　<span class="lbl g">推測</span> 条文に明記がなく、条文からの読み</div>
+    <div class="f-note">これは個人が作った非公式の解説です。正本はJCA競技規則で、解釈に争いがあるときは World Curling の英語版が優先されます。条番号は2026年9月版のものです。</div>
+    <div class="f-g">
+    <div>最終更新：2026年12月5日</div>
+    <div>author：halau</div>
+    <div>誤りやわかりにくいところを見つけたら：<a href="https://github.com/halau20/curling_rules/issues" target="_blank" rel="noopener">GitHubのIssueで知らせる</a>（GitHubのアカウントが必要です）</div>
+    </div>
+    <div>根拠ラベル：<span class="lbl">公式</span> 条文で確認　<span class="lbl t">通念</span> 指導上の通説　<span class="lbl g">推測</span> 条文に明記がなく、条文からの読み<br>ラベルのない文は、判定の根拠の条文を言い換えたものです。</div>
     <div>出典：<a href="https://www.curling.or.jp/committee/competition" target="_blank" rel="noopener">日本カーリング協会 競技委員会（競技規則の掲載ページ）</a></div>
   </footer>
 </div>
 
 <script>
 const FT = ft => 20 + (ft + 14) * 6.8;      // 横位置：投げる側のティー=0、プレー側のティー=114（フィート）
-const YT = 14, YB = 116, YC = 65, PX = 6.8;  // シート幅は約15フィート
+const YT = 24, YB = 126, YC = 75, PX = 6.8;  // シート幅は約15フィート
 const P = '<span class="lbl">公式</span>', T = '<span class="lbl t">通念</span>', G = '<span class="lbl g">推測</span>', NEW = '<span class="new">2026年9月版</span>';
-const tbl = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i === r.length - 1 && /^[RC]\d/.test(c) ? ' class="r"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-const h3 = (id, t) => `<h3 id="${id}">${t}</h3>`;
-const THREE = `<ol><li>触れたストーンを取り除き、違反のあとに動いたストーンを元の位置に戻す</li><li>全部そのままにする</li><li>触れなかったら止まったはずの位置に、全部のストーンを置く</li></ol>`;
-
-/* ================= テーマ（本文はここに1回だけ書く） ================= */
-const TH = {
-  "t-remove": {
-    tab: "ストーンが取り除かれる条件",
-    sheet: { k: "keep", zone: { a: 93, b: 120 } },
-    html: `<h2>ストーンが取り除かれる条件</h2>
-<p>決め手は「どの線を越えたか・触れたか」です。ハウスに入ったかどうかは関係ありません。ハウスの外でも、プレーする側のホッグラインを完全に越え、バックラインを完全には越えず、サイドラインに触れていなければ、ストーンは残ります。シート図の緑の区間がそれにあたります。</p>
-${h3("remove-lines", "3本の線は基準が違う")}
-<p>ホッグラインは「越えきっていないと除く」、バックラインは「越えきったら除く」、サイドラインは「触れたら除く」です。ラインにちょうどかかったストーンの扱いが、ホッグとバックで逆になる点に注意してください。</p>
-${tbl(["線", "取り除く条件", "ラインにかかったストーン", "条文"], [
-  ["プレーする側のホッグライン", "内側のエッジを完全に越えていない", "除く", "R2(f)"],
-  ["バックライン", "外側のエッジを完全に越えた（止まるのを待たない）", "残る", "R2(g)"],
-  ["サイドライン", "触れた瞬間（仕切り板に当たった場合も）", "除く", "R2(h)"]])}
-<p>${P} サイドラインに触れたストーンは、止まるのを待たずにその瞬間に取り除き、隣のシートに入らないようにします。</p>
-<p>${P} バックラインについて、日本語訳は「越えて静止した」ですが、英文は「completely crosses（完全に越えた）」で、止まることを条件にしていません。解釈に争いがあるときは英語版が優先されます。${G} たとえば、完全に越えてから壁に当たって戻ってきたストーンも、取り除くことになります。</p>
-${h3("remove-other", "線のほかに取り除かれる場合")}
-<ul>
-<li>${P} 途中で転がったストーン、横や逆さで止まったストーン（R2(d)）</li>
-<li>${P} 投げる側のホッグラインに達する前に手を離していなかったストーン。投げたチームがすぐに取り除きます。取り除く前に他のストーンに当たった場合は、動いたストーンを相手チームが元の位置に戻します（R5(e)(f)）</li>
-<li>${P} 間違った側のハックから投げたストーン。右投げはセンターラインの左側、左投げは右側のハックを使います。動いたストーンは相手チームが元に戻します（R5(c)）</li>
-<li>${P} 1〜5投目にフリーガードゾーンの相手のストーンを外に出した場合の、投げたストーン（R6(b)）。テーマ「フリーガードゾーン」で扱います</li>
-<li>${P} 自チームが動いているストーンに触れた場合。テーマ「ストーンへの接触」で扱います</li>
-</ul>
-${h3("remove-exception", "例外：他のストーンに当たった場合")}
-<p>${P} インプレーの他のストーンに当たったストーンは、プレーする側のホッグラインを越えていなくても、そのまま残ります（R2(f) ただし書き）。たとえば、ホッグラインのすぐ奥にあるガードに当たった投げたストーンが、跳ね返ってホッグラインの手前で止まった場合でも、そのストーンは残ります。</p>
-${h3("remove-myth", "よくある誤解")}
-<div class="myth"><b>「ハウスに入らないと残らない」</b><span>誤りです。ハウスの外でも、ホッグラインとバックラインの間で、サイドラインに触れていなければ残ります。</span></div>
-<div class="myth"><b>「ホッグラインに少しでもかかっていれば残る」</b><span>誤りです。かかっていれば残るのはバックラインのほうです。ホッグラインは完全に越える必要があります。</span></div>
-${h3("remove-new", "インプレーになる時点")}
-<p>${P} ストーンは投げる側のティーラインに達したときにインプレーになります。達していないストーンは、選手に戻して投げ直して構いません。${NEW} 「デリバリーされたとみなす」のは投げる側のホッグラインに達したとき、と別に書かれました（R5(g)）。</p>`
-  },
-
-  "t-sweep": {
-    tab: "スウィープ",
-    sheet: { k: "info", line: 114 },
-    html: `<h2>スウィープできる人と優先権</h2>
-<p>境界はハウスではなく、プレーする側のティーラインです（シート図で強調している線）。ティーラインより手前（ハウスの前半分を含む）では、ストーンの持ち主のチームしか掃けません。そのため優先権の問題は起きません。両チームが掃けるのはティーラインより奥だけで、そこでは持ち主のチームが優先権を持ちます。</p>
-${h3("sweep-front", "ティーラインより手前")}
-${tbl(["ストーン", "掃けるチーム", "人数", "条文"], [
-  ["投げたストーン", "投げたチームだけ", "誰でも、1人以上", "R8(d)"],
-  ["当たって動いた、投げたチームのストーン", "投げたチームだけ", "誰でも、1人以上", "R8(b)"],
-  ["当たって動いた、相手チームのストーン", "そのストーンの持ち主のチームだけ", "誰でも、1人以上", "R8(b)"]])}
-<p>${P} 相手のストーンは、ティーラインに達するまで一切掃けません（R8(e)）。</p>
-${h3("sweep-back", "ティーラインより奥")}
-<p>${P} 各チームとも、同時に掃けるのは1人だけです（R8(f)）。</p>
-${tbl(["ストーン", "優先権", "投げたチームで掃ける人", "投げていないチームで掃ける人"], [
-  ["投げたストーン", "投げたチーム", "誰でも1人", "スキップかバイススキップ1人"],
-  ["当たって動いた、投げたチームのストーン", "投げたチーム", "誰でも1人", "スキップかバイススキップ1人"],
-  ["当たって動いた、投げていないチームのストーン", "投げていないチーム", "誰でも1人", "スキップかバイススキップ1人"]])}
-<p>「誰でも」か「スキップ・バイススキップに限る」かは、ストーンの持ち主で決まるのではありません。そのとき投げた側かどうかで決まります。3行目のように、自分のチームのストーンでも、投げていない側ならスキップかバイススキップしか掃けません。</p>
-${h3("sweep-priority", "優先権の中身")}
-<ul>
-<li>${P} ティーラインより奥では、ストーンの持ち主のチームが優先権を持ちます（R8(g)）</li>
-<li>${T} 優先権の中身は、持ち主のチームが掃くなら相手は譲り、掃かないなら相手が掃いて構わない、と理解されています。条文は「優先権がある」とだけ書いています</li>
-<li>${P} 持ち主のチームは、相手のスウィープを邪魔したり妨げたりしてはいけません（R8(g)）</li>
-<li>${G} 掃かずにブラシや体で相手の進路をふさぐのも、これに当たると読めます</li>
-</ul>
-${h3("sweep-cases", "細かいケース")}
-<ul>
-<li>${P} 止まっているストーンは、動き出すまで掃けません（R8(b)）</li>
-<li>${P} 次のストーンを投げる前のアイス清掃は、全員がしてよいことになっています（R8(c)）。下の「先回りして掃く」とは別のものです</li>
-<li>${P} 相手のストーンは、ティーラインに達するまで掃き始めてはいけません（R8(e)後半）。ティーラインより奥の経路を先に掃いておくのも、これに当たると読めます。R8(e)の違反なので、処置は下の「違反したとき」の2択です</li>
-<li>「ティーラインに達した」の基準は、JCA（World Curling）の規則には明記がありません。Curling Canadaの規則（11(7)）では「ストーンの前端が達するまで」と書かれています</li>
-<li>${G} ティーラインより奥で複数のストーンが動いているとき、1チーム1人の制限は、ストーンごとではなくチーム全体にかかると読めます</li>
-<li>${G} ティーラインを越えたあと手前に戻ってきたストーンは、戻った時点で相手は掃けなくなると読めます</li>
-<li>${P} 車いすカーリングでは、スウィープ自体ができません。ミックスダブルスでは、ティーラインより手前で1人または2人が自チームのストーンを掃けます（R14(d)、R17(l)）</li>
-</ul>
-${h3("sweep-foul", "違反したとき")}
-<p>${P} 掃いてはいけない人や場所で掃いた場合（R8(b)〜(g)）は、違反された側が「そのままにする」か「違反がなければ止まったはずの位置に全部のストーンを置き直す」かを選びます。</p>
-<p>${P} 自チームのストーンを掃いているときの掃き方の違反（ストーンの前でブラシを上げる、ゴミを残す、ストーンの幅の内側で掃くのをやめる）は、審判が見つけた場合、1回目はチームへの警告です。${NEW} 同じ大会で2回目以降の違反をすると、LSD中なら最大値を記録し、試合中なら違反された側が「そのままにする」か「投げたストーンを取り除いて元に戻す」かを選びます。以前は必ず取り除いていました（R8(a)）。</p>`
-  },
-
-  "t-touch": {
-    tab: "ストーンへの接触",
-    sheet: { k: "choose", line: 93 },
-    html: `<h2>ストーンへの接触</h2>
-<p>自チームの選手やブラシがストーンに触れたときの扱いは、プレーする側のホッグライン（シート図で強調している線）で分かれます。その手前なら、触れたストーンをすぐに取り除きます。越えた後なら、全部のストーンが止まるのを待ってから、相手チームが処置を選びます。</p>
-<p>${P} 対象は投げたストーンに限らず、自チームのストーン全部です。また「触れた」だけでなく「触れる状況を作った」場合も含みます。</p>
-${h3("touch-moving", "動いているストーンに自チームが触れた（R9）")}
-${tbl(["触れた場所", "処置", "条文"], [
-  ["投げる側のティーライン〜プレーする側のホッグライン", "触れたストーンを、自チームがすぐに取り除く", "R9(a)I"],
-  ["プレーする側のホッグラインより内側（ハウスを含む）", "全部のストーンが止まるのを待ち、相手チームが下の3つから選ぶ", "R9(b)I"],
-  ["ラストストーンドロー（LSD）", "取り除き、記録は1.996m（6フィート6.5インチ）", "R9(c)I"]])}
-<p>ホッグラインより内側で、相手チームが選べる処置は次の3つです。</p>
-${THREE}
-<p>${P} 投げた本人が、投げる側のホッグラインより手前でハンドルに二度触れる（ダブルタッチ）のは違反になりません（R9(a)I）。${NEW} 「ハンドルに」という条件が加わりました。以前の版は「投げた本人によるダブルタッチ」とだけ書いていて、どこに触れたかを限っていませんでした。</p>
-<p>${P} ${NEW} 投げる側のティーラインを越えたところで、ハンドルではなく石の部分に触れると、動いているストーンに触れたものとして取り除かれます（R5(d)）。</p>
-${h3("touch-still", "止まっているストーンを選手が動かした（R10）")}
-<p>${P} どちらのチームの選手が動かした場合も同じです。R10は「選手や選手の持つ用具」とだけ書いています。処置を決めるのは、動かしていない側のチームです。</p>
-${tbl(["状況", "処置", "条文"], [
-  ["動いているストーンの結果に影響しなかったはず", "動かしていない側のチームが、そのストーンを元の位置に戻す", "R10(a)"],
-  ["動かされたストーンが、本来なら動いているストーンのコースを変えたはずだった（例：進路上にあった）", "全部のストーンが止まるのを待ち、動かしていない側のチームが「そのまま」「コースが変わったはずのストーンを取り除き、違反のあとに動いたストーンを戻す」「動かされなかったら止まったはずの位置に全部置く」から選ぶ", "R10(c)"],
-  ["LSDで、審判の計測が終わる前に、投げたチームの選手が動かした", "取り除き、記録は1.996m", "R10(f)I"],
-  ["LSDで、審判の計測が終わる前に、投げていないチームの選手が動かした", "投げたチームが、そのストーンを元の位置に戻す", "R10(f)II"]])}
-<div class="myth"><b>「R10(c)で取り除くのは、動かしてしまったストーン」</b><span>誤りです。取り除くのは、それによってコースが変わったはずの、動いていたストーンのほうです。</span></div>
-${h3("touch-place", "「止まったはずの位置に置く」の意味")}
-<p>選択肢1は「その投球はなかったことにする」、選択肢3は「その投球は最後まで行われたことにする」という処置です。違いが出るのは、触れなかったら他のストーンに当たっていたはずの場合です。置く位置は、相手チームが合理的に考えて決めます。</p>
-<p>例：ティーを0、奥をプラスとします（4フィート円の半径は約0.61m、12フィート円は約1.83m）。Aのストーン①が＋0.5m、Bのストーンが−1.0mにあります。Aの強すぎるドロー②に、Aのスウィーパーのブラシが当たり、②はティー（0m）で止まりました。Bは「触れなかったら②は①に当たり、①はバックラインの外へ、②は＋1.7mで止まった」と判断しました。</p>
-${tbl(["選択肢", "盤面", "ティーに一番近いストーン"], [
-  ["1. 取り除いて元に戻す", "②を除く。①は＋0.5mのまま", "A①（0.5m）。Aがリード"],
-  ["2. そのまま", "②が0m、①が＋0.5m", "A②（0m）。Aは2個とも内側"],
-  ["3. 止まったはずの位置に置く", "①を除き、②を＋1.7mに置く", "B（1.0m）。Bがリード"]])}
-<p>この例では、触れなかったら②が自チームの①を弾き出していたので、選択肢3を選ぶとBがリードします。${G} 逆に、触れなかったら違反された側（B）のストーンを弾き出していたはずの場合は、選択肢3を選ぶとBが損をするので、普通は1か2が選ばれると考えられます。</p>
-${h3("touch-opp", "相手チームが触れた場合")}
-<ul>
-<li>${P} 投げる側のティーライン〜プレーする側のホッグラインで相手チームが触れた場合、投げたストーンなら投げ直します。それ以外のストーンなら、持ち主のチームが、触れなかったら止まったはずの位置に置きます（R9(a)II）</li>
-<li>${P} ホッグラインより内側で相手チームが触れた場合、全部止まるのを待ってから、違反された側が、触れなかったら止まったはずの位置に全部のストーンを置きます（R9(b)II）</li>
-</ul>`
-  },
-
-  "t-fgz": {
-    tab: "フリーガードゾーン",
-    sheet: { k: "info", fgz: true },
-    html: `<h2>フリーガードゾーンとノーティック</h2>
-<p>どちらも、エンドの序盤（1〜5投目）に相手のガードストーンを出すことを制限する規則です。6投目を投げる時点から制限はなくなります。</p>
-${h3("fgz-area", "フリーガードゾーンとはどこか")}
-<p>${P} プレーする側のホッグラインとティーラインの間で、ハウスを除いた範囲です（シート図の色の区間）。さらに、ゾーン内のストーンに当たって、ホッグライン上や手前で止まったインプレーのストーンも、ゾーンにあるとみなします（R6(a)）。</p>
-${h3("fgz-rule", "フリーガードゾーンの規則（R6）")}
-<p>${P} 1〜5投目に、投げたストーンが、ゾーンにある相手のストーンをプレーエリアの外に出した場合、投げたストーンを取り除き、動いたストーンは相手チームが元の位置に戻します。直接当てても、他のストーンを介して出しても同じです（R6(b)）。</p>
-<p>${P} 守られるのは相手チームのストーンだけです。自分のチームのガードを出しても違反にはなりません。</p>
-${h3("fgz-tick", "ノーティックの規則（R7）")}
-<p>${P} 1〜5投目に、ゾーン内でセンターラインに触れている相手のストーンを、センターラインから外した場合、またはゾーンの外に動かした場合は違反です。違反された側が「投げたストーンを取り除き、全部元に戻す」か「全部そのままにする」かを選びます（R7(a)）。</p>
-<ul>
-<li>${P} センターライン上のストーンをプレーエリアの外まで出した場合は、ノーティックではなくフリーガードゾーンの規則（R6(b)）が適用されます（R7(b)）</li>
-<li>${P} ノーティックは、車いすカーリングとミックスダブルスには適用されません（R7(c)）</li>
-</ul>
-${h3("fgz-diff", "2つの違い")}
-${tbl(["", "フリーガードゾーン", "ノーティック"], [
-  ["対象", "ゾーンにある相手のストーン", "ゾーン内でセンターラインに触れている相手のストーン"],
-  ["違反になること", "プレーエリアの外に出す", "センターラインから外す、またはゾーンの外に動かす"],
-  ["処置", "投げたストーンを取り除き、元に戻す", "違反された側が「取り除いて元に戻す」か「そのまま」かを選ぶ"],
-  ["条文", "R6", "R7"]])}
-${h3("fgz-myth", "よくある誤解")}
-<div class="myth"><b>「フリーガードゾーンは4投目まで」</b><span>${T} 古い規則です。現行は「6投目を投げる前まで」、つまり1〜5投目です。</span></div>`
-  },
-
-  "t-score": {
-    tab: "得点と計測",
-    sheet: { k: "info", zone: { a: 108, b: 120 } },
-    html: `<h2>得点と計測</h2>
-<p>点が入るのはハウスの中のストーンだけです（シート図の色の区間）。どちらが近いかを目で決められないときに測定します。</p>
-${h3("score-point", "得点の数え方")}
-<p>${P} エンドが終わった時点で、ハウスの中にあり、相手チームのどのストーンよりもティーに近いストーン1個につき1点です（R12(b)）。したがって、1つのエンドで点が入るのは、一番近いストーンを持つチームだけです。</p>
-<p>${P} エンドのスコアは、両チームのスキップ（またはその時ハウスを任されている代理）が同意した時点で決まります（R12(c)）。</p>
-${h3("score-measure", "測定するとき")}
-<ul>
-<li>${P} どちらのストーンがティーに近いか、またはハウスに入っているかを目で決められないときに、測定器を使います。ティーからストーンの一番近い部分までを測ります。各チームから1人ずつ、測定に立ち会えます（R12(d)）</li>
-<li>${P} エンドの途中は、最後のストーンが止まるまで目で見るだけで、測定はしません。例外は、ストーンがインプレーかどうかを決めるときと、2〜5投目の前にフリーガードゾーン・ノーティックの対象かどうかを決めるときです（R2(i)）</li>
-</ul>
-${h3("score-tie", "差がわからないとき")}
-<ul>
-<li>${P} 2個以上のストーンがティーに接していて測定器が使えない場合は、目で決めます（R12(e)）</li>
-<li>${P} 目で見ても測っても決められなければ、同じ距離とみなします。1点目（どちらのチームが近いか）を決める測定ならブランクエンド、2点目以降を決める測定なら、それより近いストーンだけを数えます（R12(f)）</li>
-</ul>
-${h3("score-moved", "スコアが決まる前にストーンが動いたとき")}
-<ul>
-<li>${P} 同意の前に選手がストーンを動かした場合、動かしていないチームが、測定すれば得られたかもしれない利益を受けます（R12(c)）</li>
-<li>${P} 同意の前に、スコアに影響したと思われるストーンが外的な要因で動いた場合、どちらが近いかを決める場面ならエンドをやり直します。動いたストーン以外にすでに得点するストーンがあるチームは、エンドをやり直すか、決まっている点をとるかを選べます（R12(g)）</li>
-<li>${P} ${NEW} 最終エンドで、計測の結果が試合の勝敗に影響しない場合は、計測の前にストーンが外的な要因で動いてもエンドはやり直さず、審判長がスコアを決めます（R12(h)）</li>
-</ul>`
-  },
-
-  "t-dispute": {
-    tab: "判定で揉めたとき",
-    sheet: null,
-    html: `<h2>判定で揉めたとき</h2>
-<p>「止まったはずの位置に置く」のように、起きなかったことを仮定する処置は、チームの間で判断が割れやすいと考えられます。${G}</p>
-${h3("dispute-umpire", "審判がいる試合")}
-<ul>
-<li>${P} 規則に書かれているかどうかに関係なく、チームの間で問題になっている事項には審判が裁定を下します（C10(b)）</li>
-<li>${P} 審判は大会中いつでも介入でき、ストーンの位置などについて指示できます（C10(c)）</li>
-<li>${P} 規則に関することは審判が判断し、その裁定に異議があるときは、審判長の裁定が最終決定です（C10(f)）</li>
-</ul>
-${h3("dispute-none", "審判がいない試合")}
-<p>リーグ戦や練習試合など、審判がいない試合でどう決着をつけるかは、規則には書かれていません。</p>
-<p>${P} 競技規則の冒頭には「カーリング精神」が置かれています。また、ストーンがプレー中に割れた場合は、カーリング精神に基づいて代わりのストーンを置き直し、合意できなければエンドをやり直す、という規定もあります（R2(c)）。規則がチーム同士の合意に任せる場面があることがわかります。</p>`
-  }
-};
-const TORDER = Object.keys(TH);
-
-/* ================= 状況（試合の流れ順。判定と、関係するテーマの節へのリンク） ================= */
-const ZA = ["zoneA", "投げる側のティーライン〜プレーする側のホッグライン"], ZB = ["zoneB", "プレーする側のホッグラインより内側（ハウスを含む）"];
-const N = { id: "n", label: "そのエンドの何投目？", opts: [["early", "1〜5投目"], ["late", "6投目以降"]] };
-
+/* ===== ここから下のデータは 仕組み/build.mjs が 原稿/ から自動で作る。直接直さない ===== */
 const PH = [
-  { id: "p-throw", tab: "投げる", desc: "ハックを蹴ってから、ストーンを手から離すまで。", items: [
-    { id: "hack", label: "違う側のハックから投げた", refs: [["t-remove", "remove-other"]],
-      a: () => ({ k: "remove", v: "取り除く", body: "<p>右投げはセンターラインの左側、左投げは右側のハックから投げます。間違った側から投げたストーンはただちに取り除き、動いたストーンは相手チームが元の位置に戻します。</p>", rules: ["R5(c)"], sheet: { zone: { a: -14, b: -10 } } }) },
-    { id: "release", label: "投げる側のホッグラインまでに手を離せなかった", refs: [["t-remove", "remove-other"]],
-      a: () => ({ k: "remove", v: "取り除く", body: "<p>投げたチームがすぐに取り除きます。取り除く前に他のストーンに当たった場合は、動いたストーンを相手チームが元の位置に戻します。</p>", rules: ["R5(e)", "R5(f)"], sheet: { line: 21 } }) },
-    { id: "double", label: "投げた本人が、ハンドルに二度触れた", refs: [["t-touch", "touch-moving"]],
-      qs: [{ id: "w", label: "どこで触れた？", opts: [["before", "投げる側のホッグラインより手前"], ["after", "ホッグラインを越えてから"]] }],
-      a: s => s.w === "before"
-        ? { k: "keep", v: "違反にならない", body: `<p>投げた本人が、投げる側のホッグラインより手前でハンドルに二度触れる（ダブルタッチ）のは違反になりません。</p><p>${NEW} 「ハンドルに」という条件が加わりました（「投げた本人が」は以前の版からあります）。</p>`, rules: ["R9(a)I"], sheet: { zone: { a: 0, b: 21 } } }
-        : { k: "remove", v: "すぐ取り除く", body: "<p>ホッグラインを越えてから触れると、動いているストーンに自チームが触れたことになります。プレーする側のホッグラインより手前なので、すぐに取り除きます。</p>", rules: ["R9(a)I"], sheet: { zone: { a: 21, b: 93 } } } },
-    { id: "granite", label: "投げる側のティーラインを越えてから、石の部分に触れた", refs: [["t-touch", "touch-moving"]],
-      a: () => ({ k: "remove", v: "取り除く", body: `<p>ストーンはハンドルを使って投げなければなりません。投げる側のティーラインを越えたところで石の部分に触れると、動いているストーンに触れたものとして取り除かれます。</p><p>${NEW} 新しく加わった規定です。改正の解説によると、ミラノ・コルティナ冬季五輪で起きたことを受けて明文化されました。</p>`, rules: ["R5(d)"], sheet: { zone: { a: 0, b: 21 } } }) },
-    { id: "short", label: "ストーンが投げる側のティーラインに届かなかった（滑って転んだなど）", refs: [["t-remove", "remove-new"]],
-      a: () => ({ k: "keep", v: "投げ直してよい", body: `<p>ストーンは、投げる側のティーラインに達したときにインプレーになります。達していなければ、選手に戻して投げ直して構いません。</p><p>${NEW} 「デリバリーされたとみなす」のはホッグラインに達したとき、と別に書かれました。</p>`, rules: ["R5(g)"], sheet: { zone: { a: -12, b: 0 } } }) }
-  ]},
-
-  { id: "p-moving", tab: "ストーンが動いている間", desc: "ストーンが滑っている間のスウィープと接触。", items: [
-    { id: "who", label: "誰が掃ける？", refs: [["t-sweep", "sweep-front"], ["t-sweep", "sweep-back"], ["t-sweep", "sweep-priority"]],
-      qs: [{ id: "place", label: "ストーンはどこにある？", opts: [["front", "プレーする側のティーラインより手前"], ["back", "ティーラインより奥"]] },
-           { id: "stone", label: "どのストーン？", opts: [["thrown", "いま投げたストーン"], ["hitown", "当たって動いた、投げたチームのストーン"], ["hitopp", "当たって動いた、投げていないチームのストーン"]] }],
-      a: s => {
-        const F = s.place === "front", opp = s.stone === "hitopp";
-        const d = F ? (opp ? "掃けない" : "誰でも・1人以上") : "誰でも1人" + (opp ? "" : "（優先権あり）");
-        const o = F ? (opp ? "誰でも・1人以上" : "掃けない") : "スキップかバイススキップ1人" + (opp ? "（優先権あり）" : "");
-        const body = `<div class="who"><div><b>投げたチーム</b><span>${d}</span></div><div><b>投げていないチーム</b><span>${o}</span></div></div>` +
-          (F ? "<p>ティーラインより手前では、ストーンの持ち主のチームしか掃けません。</p>" : "<p>ティーラインより奥では、各チームとも同時に掃けるのは1人だけです。「誰でも」か「スキップ・バイススキップに限る」かは、そのとき投げた側かどうかで決まります。</p>");
-        return { k: "info", v: F ? "持ち主のチームだけ" : "両チーム1人ずつ", body, rules: F ? (s.stone === "thrown" ? ["R8(d)", "R8(e)"] : ["R8(b)", "R8(e)"]) : ["R8(f)", "R8(g)"], sheet: { zone: F ? { a: 0, b: 114 } : { a: 114, b: 126 } } };
-      } },
-    { id: "own", label: "自チームのブラシや体がストーンに触れた", refs: [["t-touch", "touch-moving"], ["t-touch", "touch-place"]],
-      qs: [{ id: "w", label: "どこで？", opts: [ZA, ZB, ["lsd", "ラストストーンドロー（LSD）"]] }],
-      a: s => ({
-        zoneA: { k: "remove", v: "すぐ取り除く", body: "<p>触れたストーンを、自チームがすぐにプレーから取り除きます。</p>", rules: ["R9(a)I"], sheet: { zone: { a: 0, b: 93 } } },
-        zoneB: { k: "choose", v: "相手が3択", body: "<p>全部のストーンが止まるのを待ちます。そのあと、相手チームが次から選びます。</p>" + THREE, rules: ["R9(b)I"], sheet: { zone: { a: 93, b: 126 } } },
-        lsd: { k: "remove", v: "取り除く", body: "<p>ストーンを取り除き、記録は1.996m（6フィート6.5インチ）になります。</p>", rules: ["R9(c)I"], sheet: { zone: { a: 93, b: 126 } } }
-      })[s.w] },
-    { id: "opp", label: "相手チームの選手やブラシがストーンに触れた", refs: [["t-touch", "touch-opp"]],
-      qs: [{ id: "w", label: "どこで？", opts: [ZA, ZB] }],
-      a: s => s.w === "zoneA"
-        ? { k: "info", v: "投げ直す／置き直す", body: "<p>投げたストーンなら投げ直します。当たって動いていたストーンなら、持ち主のチームが、触れなかったら止まったはずの位置に置きます。</p>", rules: ["R9(a)II"], sheet: { zone: { a: 0, b: 93 } } }
-        : { k: "info", v: "違反された側が置く", body: "<p>全部のストーンが止まるのを待ちます。そのあと、違反された側が、触れなかったら止まったはずの位置に全部のストーンを置きます。自チームが触れた場合と違い、選択肢はありません。</p>", rules: ["R9(b)II"], sheet: { zone: { a: 93, b: 126 } } } },
-    { id: "pre", label: "相手のストーンがティーラインに来る前に、奥を先に掃いた", refs: [["t-sweep", "sweep-cases"], ["t-sweep", "sweep-foul"]],
-      a: () => ({ k: "choose", v: "違反。相手が2択", body: `<p>相手のストーンは、ティーラインに達するまで掃き始めてはいけません（R8(e)後半）。達する前に奥の経路を先に掃いておくのも、これに当たると読めます。</p><p>R8(e)は、処置が定められている(b)〜(g)の範囲に入るので、違反された側が次から選びます。</p><ol><li>そのままにする</li><li>違反がなければ止まったはずの位置に、全部のストーンを置き直す</li></ol>`, rules: ["R8(e)"], sheet: { line: 114 } }) },
-    { id: "foulwho", label: "掃いてはいけない人・場所で掃いた", refs: [["t-sweep", "sweep-foul"]],
-      a: () => ({ k: "choose", v: "相手が2択", body: "<p>違反された側が次から選びます。</p><ol><li>そのままにする</li><li>違反がなければ止まったはずの位置に、全部のストーンを置き直す</li></ol>", rules: ["R8(b)〜(g)"] }) },
-    { id: "foulhow", label: "掃き方の違反を審判に指摘された", refs: [["t-sweep", "sweep-foul"]],
-      a: () => ({ k: "choose", v: "1回目は警告", body: `<p>自チームのストーンを掃いているときの、ストーンの前でブラシを上げる、ゴミを残す、ストーンの幅の内側で掃くのをやめる、といった違反です。審判が見つけた場合、1回目はチームへの警告です。</p><p>同じ大会で2回目以降の違反をすると、LSD中なら最大値を記録し、試合中なら違反された側が「そのままにする」か「投げたストーンを取り除き、動いたストーンを全部元に戻す」かを選びます。</p><p>${NEW} 以前は2回目以降は必ず取り除いていました。</p>`, rules: ["R8(a)"] }) }
-  ]},
-
-  { id: "p-contact", tab: "当たって止まるまで", desc: "ストーン同士が当たってから、全部が止まるまで。", items: [
-    { id: "guard", label: "ガードを外に出した", refs: [["t-fgz", "fgz-area"], ["t-fgz", "fgz-rule"]],
-      qs: [N, { id: "whose", label: "出したのは？", opts: [["opp", "フリーガードゾーンにある相手のストーン"], ["own", "自分のチームのストーン"]] }],
-      a: s => s.n === "late" ? { k: "keep", v: "制限なし", body: "<p>フリーガードゾーンの制限は、6投目を投げる前までです。6投目以降は出してもそのままです。</p>", rules: ["R6(b)"], sheet: { fgz: true } }
-        : s.whose === "own" ? { k: "keep", v: "違反にならない", body: "<p>フリーガードゾーンの規則が守るのは、相手チームのストーンだけです。自分のチームのガードを出しても違反にはなりません。</p>", rules: ["R6(b)"], sheet: { fgz: true } }
-        : { k: "remove", v: "投げたストーンを除く", body: "<p>投げたストーンを取り除き、動いたストーンは相手チームが元の位置に戻します。直接当てても、他のストーンを介して出しても同じです。</p>", rules: ["R6(b)"], sheet: { fgz: true } } },
-    { id: "tick", label: "センターライン上の相手のガードをずらした", refs: [["t-fgz", "fgz-tick"], ["t-fgz", "fgz-diff"]],
-      qs: [N, { id: "res", label: "そのストーンはどうなった？", opts: [["moved", "センターラインから外れた／ゾーンの外に動いた（プレーエリアには残った）"], ["out", "プレーエリアの外まで出た"]] }],
-      a: s => s.n === "late" ? { k: "keep", v: "制限なし", body: "<p>ノーティックの制限は、6投目を投げる前までです。</p>", rules: ["R7(a)"], sheet: { fgz: true, center: true } }
-        : s.res === "out" ? { k: "remove", v: "投げたストーンを除く", body: "<p>プレーエリアの外まで出した場合は、ノーティックではなくフリーガードゾーンの規則が適用されます。投げたストーンを取り除き、全部元に戻します。</p>", rules: ["R7(b)", "R6(b)"], sheet: { fgz: true, center: true } }
-        : { k: "choose", v: "相手が2択", body: "<p>違反された側が次から選びます。</p><ol><li>投げたストーンを取り除き、動いたストーンを元の位置に戻す</li><li>全部そのままにする</li></ol><p>車いすカーリングとミックスダブルスには適用されません。</p>", rules: ["R7(a)", "R7(c)"], sheet: { fgz: true, center: true } } },
-    { id: "kick", label: "止まっているストーンを、選手が蹴った・ブラシで動かした", refs: [["t-touch", "touch-still"], ["t-touch", "touch-place"]],
-      qs: [{ id: "e", label: "どうなった？", opts: [["no", "動いているストーンの結果には影響しなかったはず"], ["yes", "動いているストーンのコースを変えたはずだった（例：進路上にあったストーンが動かされた）"], ["lsd", "LSDで、計測が終わる前に、投げたチームの選手が触れた"], ["lsd2", "LSDで、計測が終わる前に、投げていないチームの選手が触れた"]] }],
-      a: s => ({
-        no: { k: "info", v: "元に戻す", body: "<p>動かしていない側のチームが、そのストーンを元の位置に戻します。どちらのチームの選手が動かした場合も同じです。</p>", rules: ["R10(a)"] },
-        yes: { k: "choose", v: "相手が3択", body: "<p>全部のストーンが止まるのを待ちます。そのあと、動かしていない側のチームが次から選びます。</p><ol><li>全部そのままにする</li><li>コースが変わったはずのストーンを取り除き、違反のあとに動いたストーンを元の位置に戻す</li><li>動かされなかったら止まったはずの位置に、全部のストーンを置く</li></ol><p>2で取り除くのは、動かしてしまった静止ストーンではなく、コースが変わったはずの動いているストーンのほうです。</p>", rules: ["R10(c)"] },
-        lsd: { k: "remove", v: "取り除く", body: "<p>ストーンを取り除き、記録は1.996m（6フィート6.5インチ）になります。</p>", rules: ["R10(f)I"], sheet: { zone: { a: 108, b: 120 } } },
-        lsd2: { k: "info", v: "元に戻す", body: "<p>投げたチームが、そのストーンを元の位置に戻します。</p>", rules: ["R10(f)II"], sheet: { zone: { a: 108, b: 120 } } }
-      })[s.e] },
-    { id: "bounce", label: "当たったストーンが、ホッグラインの手前で止まった", refs: [["t-remove", "remove-exception"]],
-      a: () => ({ k: "keep", v: "残る", body: "<p>インプレーの他のストーンに当たったストーンは、プレーする側のホッグラインを越えていなくても、そのまま残ります。</p>", rules: ["R2(f) ただし書き"], sheet: { zone: { a: 21, b: 93 } } }) },
-    { id: "side", label: "ストーンがサイドラインに触れた", refs: [["t-remove", "remove-lines"]],
-      a: () => ({ k: "remove", v: "取り除く", body: "<p>サイドラインに触れた瞬間、または仕切り板に当たった瞬間に取り除きます。止まるのを待たず、隣のシートに入らないようにします。</p>", rules: ["R2(h)"], sheet: { side: true } }) },
-    { id: "flip", label: "ストーンが転がった・横倒しになった", refs: [["t-remove", "remove-other"]],
-      a: () => ({ k: "remove", v: "取り除く", body: "<p>途中で転がったストーンや、横・逆さで止まったストーンは、ただちに取り除きます。</p>", rules: ["R2(d)"] }) }
-  ]},
-
-  { id: "p-end", tab: "止まったあと・エンドの終わり", desc: "ストーンが止まってから、エンドのスコアが決まるまで。", items: [
-    { id: "pos", label: "止まった位置で、残るか取り除くかを決める", refs: [["t-remove", "remove-lines"], ["t-remove", "remove-myth"]],
-      qs: [{ id: "p", label: "どこで止まった？", opts: [["shorthog", "奥のホッグラインに届いていない"], ["onhog", "奥のホッグラインにかかっている"], ["between", "ホッグラインとバックラインの間（ハウスの外も含む）"], ["onback", "バックラインに少しでもかかっている"], ["overback", "バックラインを完全に越えた"]] }],
-      a: s => ({
-        shorthog: { k: "remove", v: "取り除く", body: "<p>プレーする側のホッグラインを完全に越えていないストーンは取り除きます。ただし、他のインプレーのストーンに当たった場合は残ります。</p>", rules: ["R2(f)"], sheet: { zone: { a: 21, b: 93 } } },
-        onhog: { k: "remove", v: "取り除く", body: "<p>ホッグラインは「完全に越えないと除く」線です。ラインに少しでもかかっていれば、越えていない扱いになります。</p>", rules: ["R2(f)"], sheet: { line: 93 } },
-        between: { k: "keep", v: "残る", body: "<p>ハウスに入ったかどうかは関係ありません。ホッグラインを完全に越え、バックラインを完全には越えず、サイドラインに触れていなければ残ります。</p>", rules: ["R2(f)", "R2(g)", "R2(h)"], sheet: { zone: { a: 93, b: 120 } } },
-        onback: { k: "keep", v: "残る", body: "<p>バックラインは「完全に越えたら除く」線です。少しでもかかっていれば残ります。</p>", rules: ["R2(g)"], sheet: { line: 120 } },
-        overback: { k: "remove", v: "取り除く", body: "<p>バックラインの外側のエッジを完全に越えたストーンは取り除きます。英文の条文は、止まることを条件にしていません（日本語訳は「越えて静止した」）。</p>", rules: ["R2(g)"], sheet: { zone: { a: 120, b: 126 } } }
-      })[s.p] },
-    { id: "point", label: "何点入ったか数える", refs: [["t-score", "score-point"]],
-      a: () => ({ k: "info", v: "相手より近い数だけ", body: "<p>エンドが終わった時点で、ハウスの中にあり、相手チームのどのストーンよりもティーに近いストーン1個につき1点です。1つのエンドで点が入るのは、一番近いストーンを持つチームだけです。</p><p>スコアは、両チームのスキップ（または代理）が同意した時点で決まります。</p>", rules: ["R12(b)", "R12(c)"], sheet: { zone: { a: 108, b: 120 } } }) },
-    { id: "measure", label: "どちらが近いか目で決められない", refs: [["t-score", "score-measure"]],
-      a: () => ({ k: "info", v: "測定する", body: "<p>測定器で、ティーからストーンの一番近い部分までを測ります。各チームから1人ずつ、測定に立ち会えます。</p><p>エンドの途中は、最後のストーンが止まるまで目で見るだけで、測定はしません。例外は、ストーンがインプレーかどうかを決めるときと、2〜5投目の前にフリーガードゾーン・ノーティックの対象かどうかを決めるときです。</p>", rules: ["R12(d)", "R2(i)"], sheet: { zone: { a: 108, b: 120 } } }) },
-    { id: "tie", label: "測っても差がわからない", refs: [["t-score", "score-tie"]],
-      qs: [{ id: "which", label: "何を決める測定？", opts: [["first", "1点目（どちらのチームが近いか）"], ["more", "2点目以降"]] }],
-      a: s => s.which === "first"
-        ? { k: "info", v: "ブランクエンド", body: "<p>目で見ても測っても決められなければ、同じ距離とみなします。どちらのチームが近いかを決める測定なら、そのエンドはブランクエンドになります。</p><p>2個以上のストーンがティーに接していて測定器が使えない場合は、まず目で決めます。</p>", rules: ["R12(f)I", "R12(e)"], sheet: { zone: { a: 108, b: 120 } } }
-        : { k: "info", v: "近いものだけ数える", body: "<p>2点目以降を決める測定で差がわからなければ、それよりティーに近いストーンだけを数えます。</p>", rules: ["R12(f)II"], sheet: { zone: { a: 108, b: 120 } } } },
-    { id: "moved", label: "スコアに同意する前にストーンが動いた", refs: [["t-score", "score-moved"]],
-      qs: [{ id: "c", label: "何で動いた？", opts: [["player", "チームの選手が動かした"], ["ext", "選手以外の外的な要因"]] }],
-      a: s => s.c === "player"
-        ? { k: "info", v: "動かしていない側に有利に", body: "<p>動かしていないチームが、測定すれば得られたかもしれない利益を受けます。</p>", rules: ["R12(c)"], sheet: { zone: { a: 108, b: 120 } } }
-        : { k: "choose", v: "やり直し、または選択", body: `<ul><li>どちらのチームが近いかに関わるなら、エンドをやり直します</li><li>動いたストーン以外に、すでに得点するストーンがあるチームは、エンドをやり直すか、決まっている点をとるかを選べます</li><li>${NEW} 最終エンドで、計測の結果が勝敗に影響しない場合は、やり直さずに審判長がスコアを決めます</li></ul>`, rules: ["R12(g)", "R12(h)"], sheet: { zone: { a: 108, b: 120 } } } }
-  ]},
-
-  { id: "p-dispute", tab: "揉めたとき", desc: "処置の判断がチームの間で割れたとき。", items: [
-    { id: "place3", label: "「止まったはずの位置」で意見が割れた", refs: [["t-dispute", "dispute-umpire"], ["t-touch", "touch-place"]],
-      a: () => ({ k: "info", v: "審判が決める", body: "<p>審判がいる試合では、規則に書かれているかどうかに関係なく、チームの間で問題になっている事項は審判が裁定します。審判はストーンの位置について指示でき、異議があれば審判長の裁定が最終決定です。</p>", rules: ["C10(b)", "C10(c)", "C10(f)"] }) },
-    { id: "noump", label: "審判がいない試合で決着がつかない", refs: [["t-dispute", "dispute-none"]],
-      a: () => ({ k: "info", v: "規則に定めなし", body: "<p>審判がいない試合でどう決着をつけるかは、規則には書かれていません。</p>", rules: ["—"] }) }
-  ]}
+ {
+  "id": "p-position",
+  "tab": "立ち位置",
+  "desc": "",
+  "items": [
+   {
+    "id": "standby",
+    "label": "相手が投げている間、どこにいればいい？",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "info",
+      "v": "コーテシーラインの間で止まっている",
+      "body": "<p>相手チームが投げている間は、サイドライン沿いに引かれたコーテシーラインの間で、動かずにいます。</p><p>例外は2つです。</p><ul><li>プレーする側のバックラインの後ろには、2人まで止まっていてよい。ただし、投げるチームのスキップ（またはバイススキップ）が立ちたい位置を邪魔してはいけない</li><li>次に投げる選手は、投げる側のハックの後ろの、シートの脇にいてよい</li></ul>",
+      "rules": [
+       "R4(a)"
+      ]
+     }
+    }
+   },
+   {
+    "id": "distract",
+    "label": "相手が投げている間に、動いたり邪魔な位置にいたりした",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "choose",
+      "v": "投げた選手が2つから選ぶ",
+      "body": "<p>相手チームの選手は、投げるチームを妨げたり、気を散らしたり、威嚇したりする位置にいてはいけません。そうした動きもしてはいけません。</p><p>そうしたことがあった場合、投げた選手は次から選べます。投げている途中に外からの力で邪魔された場合も同じです。</p><ol><li>結果をそのままにする</li><li>動いたストーンを全部、違反の前の位置に戻して、投げ直す</li></ol>",
+      "rules": [
+       "R4(a)"
+      ]
+     }
+    }
+   },
+   {
+    "id": "house",
+    "label": "投げる側で、ハウスは誰がどこで見る？",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "info",
+      "v": "スキップがプレーする側のホッグラインより内側のアイスに、少なくとも片足をつけて見る",
+      "body": "<p>投げるチームでは、スキップがハウスを見ます。スキップが投げる番のときや、スキップがアイス上にいないときは、バイススキップが見ます。</p><p>自チームが投げている間は、このハウスを見る人が（ほかの選手ではなく）、プレーする側のホッグラインより内側のアイスに、少なくとも片足をつけていなければなりません。</p><p>例外は1つだけです。スキップとバイススキップのどちらかがプレーエリアにいなくて、もう一方が投げる番のときは、そのストーンに限り、アイス上にいるどの選手が見てもかまいません。</p>",
+      "rules": [
+       "R4(b)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 93,
+        "b": 126
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "position",
+    "label": "投げるチームの選手の位置が正しくなかった",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "remove",
+      "v": "投げたストーンを取り除く",
+      "body": "<p>選手の位置が正しくなかった場合、投げたストーンを取り除きます。</p><ul><li>位置の違反：ハウスを見る人が、ホッグラインより内側に足をつけていなかった</li><li><span class=\"lbl g\">推測</span> 人の違反：スキップがアイス上にいて、自分の番でもないのに、別の選手（たとえばセカンド）がハウスを見ていた</li></ul><p>そのストーンで動いたストーンは、相手チームが違反の前の位置に戻します。</p>",
+      "rules": [
+       "R4(b)"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "p-order",
+  "tab": "投げる順番",
+  "desc": "",
+  "items": [
+   {
+    "id": "wrongstone",
+    "label": "相手チームのストーンを投げた",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "info",
+      "v": "止まったら自チームのストーンに置き換える",
+      "body": "<p>投げたストーンが止まるまで待ってから、その場所に自チームのストーンを置きます。</p>",
+      "rules": [
+       "R5(i)"
+      ]
+     }
+    }
+   },
+   {
+    "id": "order",
+    "label": "投げる順番を間違えた",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "keep",
+      "v": "そのまま続ける",
+      "body": "<p>間違いがなかったものとして、エンドを続けます。順番を抜かされた選手が、そのエンドの自チームの最後のストーンを投げます。</p><p>誰が抜かされたのかわからない場合は、そのエンドで自チームの1投目を投げた選手（リード）が、最後のストーンを投げます。</p>",
+      "rules": [
+       "R5(j)"
+      ]
+     }
+    }
+   },
+   {
+    "id": "toomany",
+    "label": "1人が決まった数より多く投げた",
+    "refs": [],
+    "ans": {
+     "other": {
+      "k": "keep",
+      "v": "そのまま続ける",
+      "body": "<p>間違いがなかったものとして、エンドを続けます。そのチームで最後に投げる選手の投げる数を、多く投げた分だけ減らします。</p>",
+      "rules": [
+       "R5(k)"
+      ]
+     },
+     "last": {
+      "k": "remove",
+      "v": "最後に投げたストーンを取り除く",
+      "body": "<p>最後に投げたストーンを取り除きます。そのストーンで動いたストーンは、相手チームが違反の前の位置に戻します。</p>",
+      "rules": [
+       "R5(k)"
+      ]
+     }
+    },
+    "qs": [
+     {
+      "id": "who2",
+      "label": "多く投げたのは？",
+      "opts": [
+       [
+        "other",
+        "エンドの最後を投げる選手以外"
+       ],
+       [
+        "last",
+        "エンドの最後を投げる選手"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "twice",
+    "label": "同じチームが2投続けて投げた",
+    "refs": [],
+    "ans": {
+     "before": {
+      "k": "remove",
+      "v": "2投目のストーンを取り除く",
+      "body": "<p>2投目のストーンを取り除きます。そのストーンで動いたストーンは、相手チームが違反の前の位置に戻します。</p><p>間違えて投げた選手は、そのストーンを、そのエンドの自チームの最後のストーンとして投げ直します。</p>",
+      "rules": [
+       "R5(l)"
+      ]
+     },
+     "after": {
+      "k": "info",
+      "v": "エンドをやり直す",
+      "body": "<p>次のストーンを投げた後で気づいた場合は、そのエンドをやり直します。</p>",
+      "rules": [
+       "R5(l)"
+      ]
+     }
+    },
+    "qs": [
+     {
+      "id": "when",
+      "label": "気づいたのは？",
+      "opts": [
+       [
+        "before",
+        "相手チームが次のストーンを投げる前"
+       ],
+       [
+        "after",
+        "次のストーンを投げた後"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "firstwrong",
+    "label": "エンドの1投目を、投げるはずでないチームが投げた",
+    "refs": [],
+    "ans": {
+     "first": {
+      "k": "info",
+      "v": "エンドをやり直す",
+      "body": "<p>1投目を投げた直後に気づいた場合は、そのエンドをやり直します。</p>",
+      "rules": [
+       "R5(m)"
+      ]
+     },
+     "second": {
+      "k": "keep",
+      "v": "そのまま続ける",
+      "body": "<p>エンドの2投目を投げた後で気づいた場合は、間違いがなかったものとして試合を続けます。</p>",
+      "rules": [
+       "R5(m)"
+      ]
+     }
+    },
+    "qs": [
+     {
+      "id": "when1",
+      "label": "気づいたのは？",
+      "opts": [
+       [
+        "first",
+        "1投目を投げた直後"
+       ],
+       [
+        "second",
+        "エンドの2投目を投げた後"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "absent",
+    "label": "選手が途中で投げられなくなった（けがなど）",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "choose",
+      "v": "チームが2つから選ぶ",
+      "body": "<p>チームは次のどちらかを選びます。</p><ol><li>すぐに交代選手を入れる。交代した選手は、その試合に戻れません。次のエンドの初めに、投げる順番と役割を組み直すことができます</li><li>そのエンドの残りと、次のエンドを3人で続ける。抜けた選手は、エンドの初めからなら戻れます。この2エンドが終わったら、抜けた選手が戻るか交代選手を入れて4人に戻さなければならず、できなければ不戦敗です</li></ol><p>選手が抜けられるのは、1試合に各チーム1回だけです。3人より少ない人数では試合を続けられません。</p><p><b>3人で続けるとき、抜けた選手の分を誰が投げるか</b></p><div class=\"tbl\"><table><thead><tr><th>抜けた選手</th><th>1投目を投げてから抜けた</th><th>2投とも投げずに抜けた</th></tr></thead><tbody><tr><td>1人目</td><td>2人目が投げる</td><td>2人目と3人目が3投ずつ、4人目が最後の2投</td></tr><tr><td>2人目</td><td>1人目が投げる</td><td>1人目と3人目が3投ずつ、4人目が最後の2投</td></tr><tr><td>3人目</td><td>2人目が投げる</td><td>1人目と2人目が1投ずつ、4人目が最後の2投</td></tr><tr><td>4人目</td><td>3人目が投げる</td><td>2人目と3人目が1投ずつ</td></tr></tbody></table></div>",
+      "rules": [
+       "R3(c)",
+       "R3(d)",
+       "R3(f)",
+       "R3(g)"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "p-throw",
+  "tab": "デリバリー",
+  "desc": "",
+  "items": [
+   {
+    "id": "release",
+    "label": "投げる側のホッグラインまでに手を離せなかった",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>投げたチームがすぐに取り除きます。取り除く前に他のストーンに当たった場合は、動いたストーンを相手チームが違反の前の位置に戻します。</p>",
+      "rules": [
+       "R5(e)",
+       "R5(f)"
+      ],
+      "sheet": {
+       "line": 21
+      }
+     }
+    }
+   },
+   {
+    "id": "double",
+    "label": "投げた本人が、ハンドルに二度触れた",
+    "refs": [],
+    "ans": {
+     "before": {
+      "k": "keep",
+      "v": "そのまま続ける",
+      "body": "<p>投げた本人が、投げる側のホッグラインより手前でハンドルに二度触れる（ダブルタッチ）のは違反になりません。</p><p><span class=\"new\">2026年9月版</span> 「ハンドルに」という条件が加わりました（「投げた本人が」は以前の版からあります）。</p>",
+      "rules": [
+       "R9(a)I"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 0,
+        "b": 21
+       }
+      }
+     },
+     "after": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>ホッグラインを越えてから触れると、動いているストーンに自チームが触れたことになります。プレーする側のホッグラインより手前なので、すぐに取り除きます。</p>",
+      "rules": [
+       "R9(a)I"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 21,
+        "b": 93
+       }
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "w",
+      "label": "どこで触れた？",
+      "opts": [
+       [
+        "before",
+        "投げる側のホッグラインより手前"
+       ],
+       [
+        "after",
+        "ホッグラインを越えてから"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "granite",
+    "label": "投げる側のティーラインを越えてから、石の部分に触れた",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>ストーンはハンドルを使って投げなければなりません。投げる側のティーラインを越えたところで石の部分に触れると、動いているストーンに触れたものとして取り除かれます。</p><p><span class=\"new\">2026年9月版</span> 新しく加わった規定です。改正の解説によると、ミラノ・コルティナ冬季五輪で起きたことを受けて明文化されました。</p>",
+      "rules": [
+       "R5(d)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 0,
+        "b": 21
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "short",
+    "label": "ストーンが投げる側のティーラインに届かなかった",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "keep",
+      "v": "投げ直してよい",
+      "body": "<p>ストーンは、投げる側のティーラインに達したときにインプレーになります。達していなければ、選手に戻して投げ直して構いません。</p><p><span class=\"new\">2026年9月版</span> 「デリバリーされたとみなす」のはホッグラインに達したとき、と別に書かれました。</p>",
+      "rules": [
+       "R5(g)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": -12,
+        "b": 0
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "p-moving",
+  "tab": "スウィープ",
+  "desc": "",
+  "items": [
+   {
+    "id": "sweepfront",
+    "label": "誰がスウィープできるか（ティーラインより前）",
+    "refs": [],
+    "ans": {
+     "thrown": {
+      "k": "info",
+      "v": "持ち主のチームだけ",
+      "body": "<div class=\"who\"><div><b>投げたチーム</b><span>誰でも・1人以上</span></div><div><b>投げていないチーム</b><span>掃けない</span></div></div><p>ティーラインより手前では、ストーンの持ち主のチームしか掃けません。</p><p><span class=\"lbl\">公式</span> 止まっているストーンは、動き出すまで掃けません（R8(b)）。</p><p><b>違反したとき</b></p><p><span class=\"lbl\">公式</span> 掃いてはいけない人や場所で掃いた場合（R8(b)〜(g)）は、相手チーム（違反された側）が次から選びます。</p><ol><li>そのままにする</li><li>そのストーンと、それが影響したはずのストーンを、違反がなければ止まったはずの位置に置く</li></ol>",
+      "rules": [
+       "R8(d)",
+       "R8(e)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 0,
+        "b": 114
+       }
+      }
+     },
+     "hitown": {
+      "k": "info",
+      "v": "持ち主のチームだけ",
+      "body": "<div class=\"who\"><div><b>投げたチーム</b><span>誰でも・1人以上</span></div><div><b>投げていないチーム</b><span>掃けない</span></div></div><p>ティーラインより手前では、ストーンの持ち主のチームしか掃けません。</p><p><span class=\"lbl\">公式</span> 止まっているストーンは、動き出すまで掃けません（R8(b)）。</p><p><b>違反したとき</b></p><p><span class=\"lbl\">公式</span> 掃いてはいけない人や場所で掃いた場合（R8(b)〜(g)）は、相手チーム（違反された側）が次から選びます。</p><ol><li>そのままにする</li><li>そのストーンと、それが影響したはずのストーンを、違反がなければ止まったはずの位置に置く</li></ol>",
+      "rules": [
+       "R8(b)",
+       "R8(e)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 0,
+        "b": 114
+       }
+      }
+     },
+     "hitopp": {
+      "k": "info",
+      "v": "持ち主のチームだけ",
+      "body": "<div class=\"who\"><div><b>投げたチーム</b><span>掃けない</span></div><div><b>投げていないチーム</b><span>誰でも・1人以上</span></div></div><p>ティーラインより手前では、ストーンの持ち主のチームしか掃けません。</p><p><span class=\"lbl\">公式</span> 止まっているストーンは、動き出すまで掃けません（R8(b)）。</p><p><b>違反したとき</b></p><p><span class=\"lbl\">公式</span> 掃いてはいけない人や場所で掃いた場合（R8(b)〜(g)）は、相手チーム（違反された側）が次から選びます。</p><ol><li>そのままにする</li><li>そのストーンと、それが影響したはずのストーンを、違反がなければ止まったはずの位置に置く</li></ol>",
+      "rules": [
+       "R8(b)",
+       "R8(e)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 0,
+        "b": 114
+       }
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "stone",
+      "label": "どのストーン？",
+      "opts": [
+       [
+        "thrown",
+        "いま投げたストーン"
+       ],
+       [
+        "hitown",
+        "当たって動いた、投げたチームのストーン"
+       ],
+       [
+        "hitopp",
+        "当たって動いた、投げていないチームのストーン"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sweepback",
+    "label": "誰がスウィープできるか（ティーラインより奥）",
+    "refs": [],
+    "ans": {
+     "thrown": {
+      "k": "info",
+      "v": "両チーム1人ずつ",
+      "body": "<div class=\"who\"><div><b>投げたチーム</b><span>誰でも1人（優先権あり）</span></div><div><b>投げていないチーム</b><span>スキップかバイススキップ1人</span></div></div><p>ティーラインより奥では、各チームとも同時に掃けるのは1人だけです。「誰でも」か「スキップ・バイススキップに限る」かは、そのとき投げた側かどうかで決まります。</p><p><span class=\"lbl\">公式</span> 優先権は、ストーンの持ち主のチームにあります（R8(g)）。優先権の中身は次のとおりです。</p><ul><li><span class=\"lbl t\">通念</span> 持ち主のチームが掃くなら、相手は譲ります。持ち主のチームが掃かないなら、相手が掃いて構いません。条文は「優先権がある」とだけ書いています</li><li><span class=\"lbl\">公式</span> 持ち主のチームは、相手のスウィープを邪魔したり妨げたりしてはいけません（R8(g)）</li><li><span class=\"lbl t\">通念</span> 掃かずにブラシや体で相手の進路をふさぐのも、これに当たります</li></ul><p><span class=\"lbl\">公式</span> 相手のストーンは、ティーラインに達するまで掃き始めてはいけません（R8(e)後半）。<span class=\"lbl t\">通念</span> 達する前に、奥の経路を先に掃いておくのも、これに当たります。</p><p><b>違反したとき</b></p><p><span class=\"lbl\">公式</span> 掃いてはいけない人や場所で掃いた場合（R8(b)〜(g)）は、相手チーム（違反された側）が次から選びます。</p><ol><li>そのままにする</li><li>そのストーンと、それが影響したはずのストーンを、違反がなければ止まったはずの位置に置く</li></ol>",
+      "rules": [
+       "R8(f)",
+       "R8(g)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 114,
+        "b": 126
+       }
+      }
+     },
+     "hitown": {
+      "k": "info",
+      "v": "両チーム1人ずつ",
+      "body": "<div class=\"who\"><div><b>投げたチーム</b><span>誰でも1人（優先権あり）</span></div><div><b>投げていないチーム</b><span>スキップかバイススキップ1人</span></div></div><p>ティーラインより奥では、各チームとも同時に掃けるのは1人だけです。「誰でも」か「スキップ・バイススキップに限る」かは、そのとき投げた側かどうかで決まります。</p><p><span class=\"lbl\">公式</span> 優先権は、ストーンの持ち主のチームにあります（R8(g)）。優先権の中身は次のとおりです。</p><ul><li><span class=\"lbl t\">通念</span> 持ち主のチームが掃くなら、相手は譲ります。持ち主のチームが掃かないなら、相手が掃いて構いません。条文は「優先権がある」とだけ書いています</li><li><span class=\"lbl\">公式</span> 持ち主のチームは、相手のスウィープを邪魔したり妨げたりしてはいけません（R8(g)）</li><li><span class=\"lbl t\">通念</span> 掃かずにブラシや体で相手の進路をふさぐのも、これに当たります</li></ul><p><span class=\"lbl\">公式</span> 相手のストーンは、ティーラインに達するまで掃き始めてはいけません（R8(e)後半）。<span class=\"lbl t\">通念</span> 達する前に、奥の経路を先に掃いておくのも、これに当たります。</p><p><b>違反したとき</b></p><p><span class=\"lbl\">公式</span> 掃いてはいけない人や場所で掃いた場合（R8(b)〜(g)）は、相手チーム（違反された側）が次から選びます。</p><ol><li>そのままにする</li><li>そのストーンと、それが影響したはずのストーンを、違反がなければ止まったはずの位置に置く</li></ol>",
+      "rules": [
+       "R8(f)",
+       "R8(g)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 114,
+        "b": 126
+       }
+      }
+     },
+     "hitopp": {
+      "k": "info",
+      "v": "両チーム1人ずつ",
+      "body": "<div class=\"who\"><div><b>投げたチーム</b><span>誰でも1人</span></div><div><b>投げていないチーム</b><span>スキップかバイススキップ1人（優先権あり）</span></div></div><p>ティーラインより奥では、各チームとも同時に掃けるのは1人だけです。「誰でも」か「スキップ・バイススキップに限る」かは、そのとき投げた側かどうかで決まります。</p><p><span class=\"lbl\">公式</span> 優先権は、ストーンの持ち主のチームにあります（R8(g)）。優先権の中身は次のとおりです。</p><ul><li><span class=\"lbl t\">通念</span> 持ち主のチームが掃くなら、相手は譲ります。持ち主のチームが掃かないなら、相手が掃いて構いません。条文は「優先権がある」とだけ書いています</li><li><span class=\"lbl\">公式</span> 持ち主のチームは、相手のスウィープを邪魔したり妨げたりしてはいけません（R8(g)）</li><li><span class=\"lbl t\">通念</span> 掃かずにブラシや体で相手の進路をふさぐのも、これに当たります</li></ul><p><span class=\"lbl\">公式</span> 相手のストーンは、ティーラインに達するまで掃き始めてはいけません（R8(e)後半）。<span class=\"lbl t\">通念</span> 達する前に、奥の経路を先に掃いておくのも、これに当たります。</p><p><b>違反したとき</b></p><p><span class=\"lbl\">公式</span> 掃いてはいけない人や場所で掃いた場合（R8(b)〜(g)）は、相手チーム（違反された側）が次から選びます。</p><ol><li>そのままにする</li><li>そのストーンと、それが影響したはずのストーンを、違反がなければ止まったはずの位置に置く</li></ol>",
+      "rules": [
+       "R8(f)",
+       "R8(g)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 114,
+        "b": 126
+       }
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "stone",
+      "label": "どのストーン？",
+      "opts": [
+       [
+        "thrown",
+        "いま投げたストーン"
+       ],
+       [
+        "hitown",
+        "当たって動いた、投げたチームのストーン"
+       ],
+       [
+        "hitopp",
+        "当たって動いた、投げていないチームのストーン"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "foulhow",
+    "label": "スウィープの仕方",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "info",
+      "v": "掃き方の違反は1回目は警告",
+      "body": "<p><span class=\"lbl\">公式</span> 掃く方向は自由で、ストーンの幅全体を掃かなくても構いません。ただし、次の3つは禁止です（R8(a)）。</p><ul><li>動いているストーンの前でブラシを上げる</li><li>動いているストーンの前にゴミを残す</li><li>ストーンの幅の内側で掃くのをやめる（やめるときは、ストーンの左右どちらかの外側まで掃き抜ける）</li></ul><p><b>違反したとき</b></p><p><span class=\"lbl\">公式</span> 自チームのストーンを掃いているときの違反を審判が見つけた場合、1回目はチームへの警告です。同じ大会で同じチームが2回目以降の違反をすると、LSD中なら最大値を記録し、試合中なら相手チーム（違反された側）が「そのままにする」か「投げたストーンを取り除き、動いたストーンを全部元に戻す」かを選びます。</p><p><span class=\"new\">2026年9月版</span> 以前は2回目以降は必ず取り除いていました。</p><p>審判がいない試合や、相手チームに指摘されただけの場合の処置は、条文に定めがありません。</p><p><b>2種類の違反の違い</b></p><p>スウィープの違反は、重さの違う2種類に分かれます。「誰がスウィープできるか」の違反は1回目から処置があり、「スウィープの仕方」の違反は1回目が警告で済みます。</p><div class=\"tbl\"><table><thead><tr><th></th><th>誰がスウィープできるか</th><th>スウィープの仕方</th></tr></thead><tbody><tr><td>違反の例</td><td>手前で相手のストーンを掃いた、奥で同じチームの2人が掃いた、止まっているストーンを掃いた など</td><td>ストーンの前でブラシを上げた、ゴミを残した、ストーンの幅の内側で掃くのをやめた</td></tr><tr><td>処置になる条件</td><td><span class=\"lbl\">公式</span> 条文に限定なし</td><td>審判が見つけた場合だけ</td></tr><tr><td>1回目</td><td>違反された側の2択</td><td>チームへの警告</td></tr><tr><td>2回目以降</td><td>違反された側の2択</td><td>違反された側の2択（LSD中は最大値を記録）。同じ大会の中で、同じチームの回数を数える</td></tr><tr><td>2択の中身</td><td>そのまま／そのストーンと、それが影響したはずのストーンを、違反がなければ止まったはずの位置に置く</td><td>そのまま／投げたストーンを取り除き、動いたストーンを元に戻す</td></tr><tr><td>条文</td><td>R8(b)〜(g)</td><td class=\"r\">R8(a)</td></tr></tbody></table></div>",
+      "rules": [
+       "R8(a)"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "p-touch",
+  "tab": "ストーンに触れた",
+  "desc": "",
+  "items": [
+   {
+    "id": "own",
+    "label": "自チームのストーンに、自チームのブラシや体が触れた",
+    "refs": [],
+    "ans": {
+     "zoneA": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>触れたストーンを、自チームがすぐにプレーから取り除きます。</p>",
+      "rules": [
+       "R9(a)I"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 0,
+        "b": 93
+       }
+      }
+     },
+     "zoneB": {
+      "k": "choose",
+      "v": "相手チームが3つから選ぶ",
+      "body": "<p>全部のストーンが止まるのを待ちます。そのあと、相手チームが次から選びます。</p><ol><li>触れたストーンを取り除き、違反のあとに動いたストーンを違反の前の位置に戻す</li><li>全部そのままにする</li><li>触れなかったら止まったはずの位置に、全部のストーンを置く</li></ol>",
+      "rules": [
+       "R9(b)I"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 93,
+        "b": 126
+       }
+      }
+     },
+     "lsd": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>ストーンを取り除き、記録は1.996m（6フィート6.5インチ）になります。</p>",
+      "rules": [
+       "R9(c)I"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 93,
+        "b": 126
+       }
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "w",
+      "label": "どこで？",
+      "opts": [
+       [
+        "zoneA",
+        "投げる側のティーライン〜プレーする側のホッグライン"
+       ],
+       [
+        "zoneB",
+        "プレーする側のホッグラインより内側（ハウスを含む）"
+       ],
+       [
+        "lsd",
+        "ラストストーンドロー（LSD）"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "opp",
+    "label": "自チームのストーンに、相手チームの選手やブラシが触れた",
+    "refs": [],
+    "ans": {
+     "zoneA-thrown": {
+      "k": "info",
+      "v": "投げ直す",
+      "body": "<p>自チームが投げたストーンに、プレーする側のホッグラインより手前で相手チームが触れた場合は、投げ直します。</p>",
+      "rules": [
+       "R9(a)II"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 0,
+        "b": 93
+       }
+      }
+     },
+     "zoneA-hit": {
+      "k": "info",
+      "v": "自チームがそのストーンを置き直す",
+      "body": "<p>自チーム（そのストーンの持ち主）が、触れなかったら止まったはずの位置に、そのストーンを置き直します。どちらのチームが投げたストーンに当たって動いていた場合も同じです。</p>",
+      "rules": [
+       "R9(a)II"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 0,
+        "b": 93
+       }
+      }
+     },
+     "zoneB": {
+      "k": "info",
+      "v": "自チームが全部のストーンを置き直す",
+      "body": "<p>全部のストーンが止まるのを待ちます。そのあと、自チーム（違反された側）が、触れなかったら止まったはずの位置に全部のストーンを置き直します。自チームが触れた場合と違い、選択肢はありません。</p>",
+      "rules": [
+       "R9(b)II"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 93,
+        "b": 126
+       }
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "w",
+      "label": "どこで？",
+      "opts": [
+       [
+        "zoneA",
+        "投げる側のティーライン〜プレーする側のホッグライン"
+       ],
+       [
+        "zoneB",
+        "プレーする側のホッグラインより内側（ハウスを含む）"
+       ]
+      ]
+     },
+     {
+      "id": "t",
+      "label": "触れられたのは？",
+      "opts": [
+       [
+        "thrown",
+        "自チームがいま投げたストーン"
+       ],
+       [
+        "hit",
+        "当たって動いていた自チームのストーン（どちらのチームが投げたストーンに当たったかは問わない）"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kick",
+    "label": "止まっているストーンを、選手が蹴った・ブラシで動かした",
+    "refs": [],
+    "ans": {
+     "no": {
+      "k": "info",
+      "v": "ストーンを元に戻す",
+      "body": "<p>動かしていないチームが、そのストーンを元の位置に戻します。どちらのチームの選手が動かした場合も同じです。</p>",
+      "rules": [
+       "R10(a)"
+      ]
+     },
+     "yes": {
+      "k": "choose",
+      "v": "相手チームが3つから選ぶ",
+      "body": "<p>全部のストーンが止まるのを待ちます。そのあと、動かしていないチームが次から選びます。</p><ol><li>全部そのままにする</li><li>コースが変わったはずのストーンを取り除き、違反のあとに動いたストーンを違反の前の位置に戻す</li><li>動かされなかったら止まったはずの位置に、全部のストーンを置く</li></ol><p>2で取り除くのは、動かしてしまった止まっているストーンではなく、コースが変わったはずの動いているストーンのほうです。</p><p><span class=\"lbl g\">推測</span> 2は、動いていたストーンが違反した側のものだったときに意味がある選択肢です。例：Aが投げたストーンの進路上にあったガードを、Aのスウィーパーが蹴ってどかしてしまい、Aのストーンはガードに当たらずに進んだ。この場合、違反されたBが2を選べば、Aの投げたストーンを取り除けます。動いていたストーンが違反された側（B）のものなら、Bは2を選ばず、1か3を選ぶことになります。</p>",
+      "rules": [
+       "R10(c)"
+      ]
+     },
+     "lsd": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>ストーンを取り除き、記録は1.996m（6フィート6.5インチ）になります。</p>",
+      "rules": [
+       "R10(f)I"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 108,
+        "b": 120
+       }
+      }
+     },
+     "lsd2": {
+      "k": "info",
+      "v": "ストーンを元に戻す",
+      "body": "<p>投げたチームが、そのストーンを元の位置に戻します。</p>",
+      "rules": [
+       "R10(f)II"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 108,
+        "b": 120
+       }
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "e",
+      "label": "どうなった？",
+      "opts": [
+       [
+        "no",
+        "動いているストーンの結果には影響しなかったはず"
+       ],
+       [
+        "yes",
+        "動いているストーンのコースを変えたはずだった（例：進路上にあったストーンが動かされた）"
+       ],
+       [
+        "lsd",
+        "LSDで、測定が終わる前に、投げたチームの選手が触れた"
+       ],
+       [
+        "lsd2",
+        "LSDで、測定が終わる前に、投げていないチームの選手が触れた"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p-contact",
+  "tab": "ストーンが止まるまで",
+  "desc": "",
+  "items": [
+   {
+    "id": "guard",
+    "label": "フリーガードゾーンにある相手のガードストーンを外に出した",
+    "refs": [],
+    "ans": {
+     "early": {
+      "k": "remove",
+      "v": "投げたストーンを取り除く",
+      "body": "<p>投げたストーンを取り除き、動いたストーンは相手チームが違反の前の位置に戻します。直接当てても、他のストーンを介して出しても同じです。</p><p><span class=\"lbl\">公式</span> フリーガードゾーンは、プレーする側のホッグラインとティーラインの間で、ハウスを除いた範囲です。ゾーン内のストーンに当たって、ホッグライン上や手前で止まったインプレーのストーンも、ゾーンにあるとみなします（R6(a)）。</p><p>なお、自分のチームのガードを出しても違反にはなりません。</p>",
+      "rules": [
+       "R6(a)",
+       "R6(b)"
+      ],
+      "sheet": {
+       "fgz": true
+      }
+     },
+     "late": {
+      "k": "keep",
+      "v": "そのまま続ける",
+      "body": "<p>フリーガードゾーンの制限は、6投目を投げる前までです。6投目以降は出してもそのままです。</p>",
+      "rules": [
+       "R6(b)"
+      ],
+      "sheet": {
+       "fgz": true
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "n",
+      "label": "そのエンドの何投目？",
+      "opts": [
+       [
+        "early",
+        "1〜5投目"
+       ],
+       [
+        "late",
+        "6投目以降"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tick",
+    "label": "センターライン上の相手のガードをずらした（ノーティックルール）",
+    "refs": [],
+    "ans": {
+     "moved": {
+      "k": "choose",
+      "v": "相手チームが2つから選ぶ",
+      "body": "<p>ノーティックルールの違反です。1〜5投目に、フリーガードゾーンでセンターラインに触れている相手のストーンを、センターラインから外したり、ゾーンの外に動かしたりしてはいけません。</p><p>相手チーム（違反された側）が次から選びます。</p><ol><li>投げたストーンを取り除き、動いたストーンを違反の前の位置に戻す</li><li>全部そのままにする</li></ol><p>車いすカーリングとミックスダブルスには適用されません。</p>",
+      "rules": [
+       "R7(a)",
+       "R7(c)"
+      ],
+      "sheet": {
+       "fgz": true,
+       "center": true
+      }
+     },
+     "out": {
+      "k": "remove",
+      "v": "投げたストーンを取り除く",
+      "body": "<p>プレーエリアの外まで出した場合は、ノーティックではなくフリーガードゾーンの規則が適用されます。投げたストーンを取り除き、全部元に戻します。</p>",
+      "rules": [
+       "R7(b)",
+       "R6(b)"
+      ],
+      "sheet": {
+       "fgz": true,
+       "center": true
+      }
+     },
+     "late": {
+      "k": "keep",
+      "v": "そのまま続ける",
+      "body": "<p>ノーティックの制限は、6投目を投げる前までです。</p>",
+      "rules": [
+       "R7(a)"
+      ],
+      "sheet": {
+       "fgz": true,
+       "center": true
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "n",
+      "label": "そのエンドの何投目？",
+      "opts": [
+       [
+        "early",
+        "1〜5投目"
+       ],
+       [
+        "late",
+        "6投目以降"
+       ]
+      ]
+     },
+     {
+      "id": "res",
+      "label": "そのストーンはどうなった？",
+      "opts": [
+       [
+        "moved",
+        "センターラインから外れた／ゾーンの外に動いた（プレーエリアには残った）"
+       ],
+       [
+        "out",
+        "プレーエリアの外まで出た"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bounce",
+    "label": "投げたストーンが他のストーンに当たり、ホッグラインの手前で止まった",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "keep",
+      "v": "残る",
+      "body": "<p>インプレーの他のストーンに当たったストーンは、プレーする側のホッグラインを越えていなくても、そのまま残ります。</p>",
+      "rules": [
+       "R2(f) ただし書き"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 21,
+        "b": 93
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "side",
+    "label": "ストーンがサイドラインに触れた",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>サイドラインに触れた瞬間、または仕切り板に当たった瞬間に取り除きます。止まるのを待たず、隣のシートに入らないようにします。</p>",
+      "rules": [
+       "R2(h)"
+      ],
+      "sheet": {
+       "side": true
+      }
+     }
+    }
+   },
+   {
+    "id": "flip",
+    "label": "ストーンが転がった・横倒しになった",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>途中で転がったストーンや、横・逆さで止まったストーンは、ただちに取り除きます。</p>",
+      "rules": [
+       "R2(d)"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "p-end",
+  "tab": "ストーンが止まってから、エンドのスコアが決まるまで",
+  "desc": "",
+  "items": [
+   {
+    "id": "pos",
+    "label": "ストーンが止まった（残るか取り除くか）",
+    "refs": [],
+    "ans": {
+     "shorthog": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>止まった時点で、プレーする側のホッグラインを完全に越えていないストーンは取り除きます。ただし、他のインプレーのストーンに当たった場合は残ります。</p>",
+      "rules": [
+       "R2(f)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 21,
+        "b": 93
+       }
+      }
+     },
+     "onhog": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>ホッグラインは「完全に越えないと除く」線です。ラインに少しでもかかっていれば、越えていない扱いになります。</p><div class=\"myth\"><b>「ホッグラインに少しでもかかっていれば残る」</b><span>誤りです。かかっていれば残るのはバックラインのほうです。ホッグラインは完全に越える必要があります。</span></div>",
+      "rules": [
+       "R2(f)"
+      ],
+      "sheet": {
+       "line": 93
+      }
+     },
+     "between": {
+      "k": "keep",
+      "v": "残る",
+      "body": "<p>ハウスに入ったかどうかは関係ありません。ホッグラインを完全に越え、バックラインを完全には越えず、サイドラインに触れていなければ残ります。</p><div class=\"myth\"><b>「ハウスに入らないと残らない」</b><span>誤りです。ハウスの外でも、ホッグラインとバックラインの間で、サイドラインに触れていなければ残ります。</span></div>",
+      "rules": [
+       "R2(f)",
+       "R2(g)",
+       "R2(h)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 93,
+        "b": 120
+       }
+      }
+     },
+     "onback": {
+      "k": "keep",
+      "v": "残る",
+      "body": "<p>バックラインは「完全に越えたら除く」線です。少しでもかかっていれば残ります。</p>",
+      "rules": [
+       "R2(g)"
+      ],
+      "sheet": {
+       "line": 120
+      }
+     },
+     "overback": {
+      "k": "remove",
+      "v": "ストーンを取り除く",
+      "body": "<p>バックラインの外側のエッジを完全に越えたストーンは取り除きます。英文の条文は、止まることを条件にしていません（日本語訳は「越えて静止した」）。</p>",
+      "rules": [
+       "R2(g)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 120,
+        "b": 126
+       }
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "p",
+      "label": "どこで止まった？",
+      "opts": [
+       [
+        "shorthog",
+        "奥のホッグラインに届いていない"
+       ],
+       [
+        "onhog",
+        "奥のホッグラインにかかっている"
+       ],
+       [
+        "between",
+        "ホッグラインとバックラインの間（ハウスの外も含む）"
+       ],
+       [
+        "onback",
+        "バックラインに少しでもかかっている"
+       ],
+       [
+        "overback",
+        "バックラインを完全に越えた"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "measure",
+    "label": "測定はいつできる？誰が立ち会える？",
+    "refs": [],
+    "ans": {
+     "": {
+      "k": "info",
+      "v": "測定は最後のストーンが止まってから",
+      "body": "<p>エンドの途中は、最後のストーンが止まるまで目で見るだけで、測定はしません。例外は次の2つです（R2(i)）。</p><ul><li>ストーンがインプレーかどうかを決めるとき</li><li>2〜5投目を投げる前に、ストーンがフリーガードゾーンやノーティックの対象かどうかを決めるとき</li></ul><p>測定には、各チームからアイス上の選手が1人ずつ立ち会えます（R12(d)）。</p>",
+      "rules": [
+       "R2(i)",
+       "R12(d)"
+      ]
+     }
+    }
+   },
+   {
+    "id": "tie",
+    "label": "どちらが近いかわからない",
+    "refs": [],
+    "ans": {
+     "first": {
+      "k": "info",
+      "v": "ブランクエンド",
+      "body": "<p>目で見ても測定器で測っても、どちらがティーに近いか決められなければ、同じ距離とみなします。どちらのチームが点を取るか（1点目）を決める測定なら、そのエンドはブランクエンド（両チーム0点）になります。</p><p>なお、ストーンがティーのすぐ近くにあって測定器が使えない場合は、測らずに目で決めます。</p>",
+      "rules": [
+       "R12(f)I",
+       "R12(e)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 108,
+        "b": 120
+       }
+      }
+     },
+     "more": {
+      "k": "info",
+      "v": "近いものだけ数える",
+      "body": "<p>2点目以降を決める測定で差がわからなければ、それよりティーに近いストーンだけを数えます。</p><p>例：Aのストーン①が一番近いのは明らか。2番目を争うAのストーン②とBのストーンが、目で見ても測っても同じ距離に見える。この場合、②は数えず、Aは1点です。</p>",
+      "rules": [
+       "R12(f)II"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 108,
+        "b": 120
+       }
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "which",
+      "label": "何を決める測定？",
+      "opts": [
+       [
+        "first",
+        "1点目＝どちらのチームが近いかを決める測定"
+       ],
+       [
+        "more",
+        "2点目以降を決める測定"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "moved",
+    "label": "スコアに同意する前にストーンが動いた",
+    "refs": [],
+    "ans": {
+     "player": {
+      "k": "info",
+      "v": "動かしていないチームに有利に決める",
+      "body": "<p>動かしていないチームが、測定すれば得られたかもしれない利益を受けます。</p>",
+      "rules": [
+       "R12(c)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 108,
+        "b": 120
+       }
+      }
+     },
+     "ext": {
+      "k": "choose",
+      "v": "エンドをやり直す（得点が決まっていれば選べる）",
+      "body": "<ul><li>どちらのチームが近いかに関わるなら、エンドをやり直します</li><li>動いたストーン以外に、すでに得点するストーンがあるチームは、エンドをやり直すか、決まっている点をとるかを選べます</li><li><span class=\"new\">2026年9月版</span> 最終エンドで、測定の結果が勝敗に影響しない場合は、やり直さずに審判長がスコアを決めます</li></ul>",
+      "rules": [
+       "R12(g)",
+       "R12(h)"
+      ],
+      "sheet": {
+       "zone": {
+        "a": 108,
+        "b": 120
+       }
+      }
+     }
+    },
+    "qs": [
+     {
+      "id": "c",
+      "label": "何で動いた？",
+      "opts": [
+       [
+        "player",
+        "チームの選手が動かした"
+       ],
+       [
+        "ext",
+        "選手以外の外的な要因"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
 ];
+// 状況ごとに、質問の答え方から「どの判定を出すか」を決める。
+// 質問が1つの状況は、選んだ選択肢の記号がそのまま判定の名前になるので、ここには書かない。
+// 質問がない状況は、判定が1つだけ（名前なし）。
+// 質問が2つ以上ある状況だけ、組み合わせ方をここに書く。
+const KEY = {
+  tick: s => s.n === "late" ? "late" : s.res,
+  opp: s => s.w === "zoneB" ? "zoneB" : "zoneA-" + s.t,  // ホッグラインの内側は、いま投げたストーンかどうかで処置が変わらない
+};
+const answerOf = (it, s) => it.ans[KEY[it.id] ? KEY[it.id](s) : it.qs ? s[it.qs[0].id] : ""] || null;
+/* ===== データここまで ===== */
 const PHI = Object.fromEntries(PH.map(p => [p.id, p]));
+const ITEM = {}; PH.forEach(p => p.items.forEach(x => ITEM[x.id] = { it: x, ph: p }));
+const SHEETCAP = "左が投げる側、右がプレーする側";
+const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ================= 状態 ================= */
-let mode = "sit", curP = "p-throw", curT = "t-remove";
-const pick = { "p-throw": "double", "p-moving": "who", "p-contact": "guard", "p-end": "pos", "p-dispute": "place3" };  // 開いたときに例が見えるように
-const ans = { double: { w: "before" }, who: { place: "back", stone: "thrown" }, guard: { n: "early", whose: "opp" }, pos: { p: "between" } };
+let cur = null;  // cur：選んでいる場面のid
+let ans = {};                                      // いまの場面の質問の答え
+let openPh = null;                                  // openPh：開いている段階の番号（1つだけ）
 
 /* ================= シート図 ================= */
-function svgSheet(z, k) {
+function svgSheet(id, z, k) {
   z = z || {};
   const kc = { remove: "var(--remove)", keep: "var(--keep)", choose: "var(--choose)", info: "var(--info)" }[z.k || k] || "var(--info)";
   const L = [];
@@ -484,17 +1374,18 @@ function svgSheet(z, k) {
   L.push(ln(-6, 1.2, "var(--line)"), ln(0, 1, "var(--line)"), ln(21, 3, "var(--hog)"), ln(93, 3, "var(--hog)"), ln(114, 1, "var(--line)"), ln(120, 1.2, "var(--line)"));
   L.push(`<rect x="${FT(-12) - 4}" y="${YC - 9}" width="8" height="6" fill="var(--line)"/><rect x="${FT(-12) - 4}" y="${YC + 3}" width="8" height="6" fill="var(--line)"/>`);
   if (z.line != null) L.push(`<line x1="${FT(z.line)}" y1="${YT - 6}" x2="${FT(z.line)}" y2="${YB + 6}" stroke="${kc}" stroke-width="6" stroke-opacity="0.85"/>`);
-  const lab = (ft, t, row) => `<text x="${FT(ft)}" y="${row ? 146 : 132}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--f-body)">${t}</text>`;
+  const lab = (ft, t, row) => `<text x="${FT(ft)}" y="${row ? 168 : 148}" text-anchor="middle" font-size="18" fill="var(--muted)" font-family="var(--f-body)">${t}</text>`;
   L.push(lab(-12, "ハック", 0), lab(-6, "バック", 1), lab(0, "ティー", 0), lab(21, "ホッグ", 0), lab(93, "ホッグ", 0), lab(114, "ティー", 1), lab(120, "バック", 0));
-  L.push(`<text x="${FT(57)}" y="${YT - 3}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--f-body)">投げる方向 →</text>`);
-  document.getElementById("sheet").innerHTML = L.join("");
-  focusSheet(z);
+  L.push(`<text x="${FT(57)}" y="${YT - 5}" text-anchor="middle" font-size="18" fill="var(--muted)" font-family="var(--f-body)">投げる方向 →</text>`);
+  const svg = document.getElementById(id); if (!svg) return;
+  svg.innerHTML = L.join("");
+  focusSheet(svg, z);
 }
 
 /* 狭い画面では図が横にはみ出すので、色のついた区間が見える位置まで横にずらす */
-function focusSheet(z) {
-  const box = document.querySelector(".sheet-box"), svg = document.getElementById("sheet");
-  if (!box || !svg) return;
+function focusSheet(svg, z) {
+  const box = svg.closest(".sheet-box");
+  if (!box) return;
   let a = null, b = null;
   const add = (x, y) => { a = a == null ? x : Math.min(a, x); b = b == null ? y : Math.max(b, y); };
   if (z.zone) add(z.zone.a, z.zone.b);
@@ -513,100 +1404,90 @@ function focusSheet(z) {
   });
 }
 
-/* ================= 描画 ================= */
-const anchorTitle = id => { const m = Object.values(TH).map(t => t.html.match(new RegExp(`<h3 id="${id}">([^<]+)</h3>`))).find(Boolean); return m ? m[1] : id; };
 
-function renderTabs() {
-  const tabs = document.getElementById("tabs");
-  if (mode === "sit") {
-    tabs.innerHTML = PH.map((p, i) => (i ? '<span class="arrow" aria-hidden="true">→</span>' : "") +
-      `<button class="tab" role="tab" id="tab-${p.id}" aria-selected="${p.id === curP}" data-id="${p.id}">${p.tab}</button>`).join("");
+/* ================= 描画：場面から探す ================= */
+const hasSheet = z => z && (z.zone || z.fgz || z.center || z.side || z.line != null);
+
+function renderFind() {
+  const sit = document.getElementById("s-sit");
+  const head = (n, t, done) => `<div class="step-h"><span class="num">${n}</span>${t}</div>`;
+  if (!cur) {
+    sit.className = "step";
+    sit.innerHTML = head(1, "どんな場面？") + PH.map((p, k) => {
+      const open = openPh === k;
+      return `<div class="ph"><button class="ph-h" data-ph="${k}" aria-expanded="${open}" aria-controls="phb${k}"><span class="t">${p.tab}${p.desc ? `<small>${p.desc}</small>` : ""}</span><span class="cnt">${p.items.length}</span><span class="chev" aria-hidden="true"></span></button>` +
+        `<div class="ph-b" id="phb${k}"${open ? "" : " hidden"}>` +
+        p.items.map((x, i) => (x.group && x.group !== (p.items[i - 1] || {}).group ? `<div class="grp">${x.group}</div>` : "") +
+          `<button class="opt" data-item="${x.id}">${x.label}</button>`).join("") + `</div></div>`;
+    }).join("");
   } else {
-    tabs.innerHTML = TORDER.map(id => `<button class="tab" role="tab" id="tab-${id}" aria-selected="${id === curT}" data-id="${id}">${TH[id].tab}</button>`).join("");
+    const { it, ph } = ITEM[cur];
+    sit.className = "step done";
+    sit.innerHTML = head(1, "どんな場面？") +
+      `<div class="chosen"><div><small>${ph.tab}</small>${it.label}</div><button class="redo" id="redo">選び直す</button></div>`;
   }
-  document.querySelectorAll(".mode").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
-  document.getElementById("sitview").hidden = mode !== "sit";
-  document.getElementById("themeview").hidden = mode !== "theme";
-}
 
-function renderSit() {
-  const ph = PHI[curP], itId = pick[curP], it = ph.items.find(x => x.id === itId);
-  const s = it ? (ans[it.id] || (ans[it.id] = {})) : {};
-  let h = `<h2>${ph.tab}</h2><p class="phase-desc">${ph.desc}</p><div class="q"><div class="q-label">何が起きた？</div><div class="sitlist">` +
-    ph.items.map(x => `<button class="opt" id="o-${x.id}" data-item="${x.id}" aria-pressed="${x.id === itId}">${x.label}</button>`).join("") + `</div></div>`;
-  if (it && it.qs) it.qs.forEach(q => {
-    h += `<div class="q"><div class="q-label">${q.label}</div><div class="opts">` +
-      q.opts.map(([v, t]) => `<button class="opt" id="o-${it.id}-${q.id}-${v}" data-q="${q.id}" data-v="${v}" aria-pressed="${s[q.id] === v}">${t}</button>`).join("") + `</div></div>`;
+  // 質問：前の質問に答えるまで次は出さない
+  const qa = document.getElementById("qarea");
+  const it = cur && ITEM[cur].it;
+  let h = "";
+  if (it && it.qs) it.qs.forEach((q, i) => {
+    if (!it.qs.slice(0, i).every(p => ans[p.id])) return;
+    h += `<section class="step${ans[q.id] ? " done" : ""}">${head(i + 2, q.label)}<div class="opts">` +
+      q.opts.map(([v, t]) => `<button class="opt" id="o-${q.id}-${v}" data-q="${q.id}" data-v="${v}" aria-pressed="${ans[q.id] === v}">${t}</button>`).join("") + `</div></section>`;
   });
-  document.getElementById("panel").innerHTML = h;
+  qa.innerHTML = h;
 
-  const box = document.getElementById("answer");
-  box.className = "answer";
-  const ready = it && (!it.qs || it.qs.every(q => s[q.id]));
-  const a = ready ? it.a(s) : null;
-  if (!a) {
-    box.innerHTML = `<p class="empty">${it ? "左の質問に答えると、ここに判定が出ます。" : "左から、起きたことを選んでください。"}</p>` + refsHtml(it);
-    svgSheet(null);
-    return;
-  }
-  box.classList.add("k-" + a.k);
+  // 判定
+  const box = document.getElementById("result");
+  const ready = it && (!it.qs || it.qs.every(q => ans[q.id]));
+  const a = ready ? answerOf(it, ans) : null;
+  box.hidden = !a;
+  if (!a) return null;
+  box.className = "answer k-" + a.k;
   const lab = a.lab === "通念" ? T : P;
-  box.innerHTML = `<span class="verdict">${a.v}</span>${a.body}
-    <div class="meta">${a.rules[0] === "—" ? "" : lab + " 根拠 " + a.rules.map(r => `<span class="chip">${r}</span>`).join("")}</div>` + refsHtml(it);
-  svgSheet(a.sheet, a.k);
+  box.innerHTML = `<div class="result-h">判定</div><span class="verdict">${a.v}</span>` +
+    (hasSheet(a.sheet) ? `<section class="sheet-box" aria-label="シート図"><div class="sheet-cap">${SHEETCAP}</div><svg id="sheet" viewBox="0 0 992 174" role="img" aria-label="カーリングシートの図"></svg></section>` : "") +
+    a.body +
+    `<div class="meta">${a.rules[0] === "—" ? "" : "判定の根拠 " + lab + " " + a.rules.map(r => `<span class="chip">${r}</span>`).join("")}</div>`;
+  if (hasSheet(a.sheet)) svgSheet("sheet", a.sheet, a.k);
+  return box;
 }
 
-function refsHtml(it) {
-  if (!it) return "";
-  return `<div class="refs"><div class="q-label">関係するテーマ</div>` +
-    it.refs.map(([t, an]) => `<button class="jump" data-t="${t}" data-a="${an}">${anchorTitle(an)}<small>${TH[t].tab}</small></button>`).join("") + `</div>`;
+function goFind(item) {
+  if (item !== undefined) { cur = item; ans = {}; openPh = item && ITEM[item] ? PH.indexOf(ITEM[item].ph) : null; }
+  renderFind();
 }
-
-function renderTheme(anchor) {
-  const t = TH[curT];
-  document.getElementById("article").innerHTML = t.html;
-  // このテーマを参照している状況を、試合の流れ順に並べる
-  const back = [];
-  PH.forEach(p => p.items.forEach(x => { if (x.refs.some(r => r[0] === curT)) back.push([p, x]); }));
-  document.getElementById("aside").innerHTML = `<div class="q-label">このテーマが関わる状況</div>` +
-    (back.length ? back.map(([p, x]) => `<button class="jump" data-p="${p.id}" data-item="${x.id}">${x.label}<small>${p.tab}</small></button>`).join("") : `<p class="empty">なし</p>`);
-  svgSheet(t.sheet);
-  if (anchor) {
-    const el = document.getElementById(anchor);
-    if (el) { el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); el.classList.add("hl"); }
-  }
-}
-
-function go(id, anchor) {
-  if (TH[id]) { mode = "theme"; curT = id; renderTabs(); renderTheme(anchor); return; }
-  if (!PHI[id]) id = "p-throw";
-  mode = "sit"; curP = id; renderTabs(); renderSit();
-}
-function nav(id, anchor) { go(id, anchor); try { if (location.hash !== "#" + id) location.hash = id; } catch (e) {} }
-const toTop = () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+const reveal = el => el && el.scrollIntoView({ block: "nearest", behavior: reduce() ? "auto" : "smooth" });
 
 /* ================= 操作 ================= */
-document.getElementById("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) nav(b.dataset.id); });
-document.getElementById("modes").addEventListener("click", e => { const b = e.target.closest(".mode"); if (b) nav(b.dataset.mode === "theme" ? curT : curP); });
-document.getElementById("panel").addEventListener("click", e => {
+document.getElementById("find").addEventListener("click", e => {
+  // 場面を選んだあとは、「選び直す」・選んだ場面の枠のどこか・「どんな場面？」の見出しのどれを押しても最初の状態に戻る
+  if (cur && (e.target.closest("#redo") || e.target.closest(".chosen") || e.target.closest("#s-sit .step-h"))) { cur = null; ans = {}; renderFind(); document.getElementById("s-sit").scrollIntoView({ block: "start" }); return; }
+  const h = e.target.closest(".ph-h");
+  if (h) {
+    const k = +h.dataset.ph; openPh = openPh === k ? null : k;
+    renderFind();
+    const nh = document.querySelector(`.ph-h[data-ph="${k}"]`); nh.focus({ preventScroll: true }); reveal(nh.parentNode);
+    return;
+  }
   const b = e.target.closest(".opt"); if (!b) return;
-  if (b.dataset.item) pick[curP] = b.dataset.item;
-  else { const s = ans[pick[curP]] || (ans[pick[curP]] = {}); s[b.dataset.q] = b.dataset.v; }
-  renderSit();
-  const nb = document.getElementById(b.id); if (nb) nb.focus();
+  if (b.dataset.item) {
+    cur = b.dataset.item; ans = {};
+    renderFind();
+    const s = document.getElementById("s-sit"); if (s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: "start" });
+    const r = document.getElementById("result"); reveal(r.hidden ? document.querySelector("#qarea .step:last-child") : r);
+    const f = document.querySelector("#qarea .opt") || document.getElementById("redo"); if (f) f.focus({ preventScroll: true });
+  } else {
+    ans[b.dataset.q] = b.dataset.v;
+    const r = renderFind();
+    const nb = document.getElementById(b.id); if (nb) nb.focus({ preventScroll: true });
+    reveal(r || document.querySelector("#qarea .step:last-child"));
+  }
 });
-document.getElementById("answer").addEventListener("click", e => {
-  const b = e.target.closest(".jump"); if (!b) return;
-  nav(b.dataset.t, b.dataset.a);
-});
-document.getElementById("aside").addEventListener("click", e => {
-  const b = e.target.closest(".jump"); if (!b) return;
-  pick[b.dataset.p] = b.dataset.item;
-  nav(b.dataset.p); toTop();
-});
-window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id !== (mode === "sit" ? curP : curT)) go(id); });
-
-go(location.hash.slice(1) || "p-throw");
+// タイトルを押すと最初の状態（場面を選ぶ前）に戻る
+document.getElementById("home").addEventListener("click", e => { e.preventDefault(); goFind(null); window.scrollTo({ top: 0 }); });
+goFind();
 </script>
 
 </html>
